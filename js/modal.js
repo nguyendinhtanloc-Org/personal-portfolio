@@ -89,6 +89,14 @@
           ["Silver", "GeoParquet · s3://propmatch/silver/", "Curated SoT (Normalized vnd_per_month & OGC geometry)"],
           ["Gold", "GeoParquet · dim_canonical / fact_observation", "Business SoT (Atomic partition promotion)"],
           ["Review Queue", "Parquet · s3://propmatch/review_queue/", "Quarantine SoT for hard/soft spatial conflicts"]
+        ],
+        adrTitle: "Key Tech Trade-off · Why MinIO + Polars + DuckDB ($0) instead of Spark?",
+        adrSummary:
+          "For <1M real-estate listings (<50GB Parquet), a distributed JVM Spark cluster adds heavy memory overhead, 45–90s cold starts, and $150–$400/mo cloud cost without outperforming vectorized single-node execution.",
+        adrPoints: [
+          "Zero JVM Overhead: Polars (Rust Arrow) + DuckDB Spatial run in-process inside Docker with <1.5s job spin-up.",
+          "S3-Compatible Decoupling: MinIO mirrors AWS S3 locally; migrating to cloud S3 only changes environment variables.",
+          "Deterministic Replay: Immutable Raw payloads + SHA-256 hashes rebuild Silver & Gold GeoParquet from scratch in 15–20 minutes."
         ]
       },
       vi: {
@@ -109,6 +117,14 @@
           ["Silver", "GeoParquet · s3://propmatch/silver/", "Curated SoT (Chuẩn hoá giá vnd_per_month & toạ độ OGC)"],
           ["Gold", "GeoParquet · dim_canonical / fact_observation", "Business SoT (Thực thể duy nhất, Atomic promotion)"],
           ["Review Queue", "Parquet · s3://propmatch/review_queue/", "Quarantine SoT cách ly các cụm xung đột"]
+        ],
+        adrTitle: "Quyết định Chọn Công nghệ · Vì sao chọn MinIO + Polars + DuckDB ($0) thay vì Spark?",
+        adrSummary:
+          "Với quy mô dưới 1 triệu tin đăng (<50GB Parquet), cụm Spark phân tán (JVM) gây tốn RAM, khởi động chậm (45–90s) và tốn $150–$400/tháng mà không nhanh hơn xử lý vector hóa in-process.",
+        adrPoints: [
+          "Loại bỏ JVM Overhead: Polars (Rust Arrow) + DuckDB Spatial thực thi in-process trong Docker với thời gian khởi động <1.5 giây.",
+          "Tách rời Compute & Storage chuẩn S3: MinIO đóng vai trò Object Storage cục bộ; chuyển lên AWS S3 chỉ cần đổi biến môi trường.",
+          "Replay Tái lập 100%: Dữ liệu Raw bất biến kèm mã băm SHA-256 cho phép dựng lại toàn bộ Silver & Gold GeoParquet trong 15–20 phút."
         ]
       }
     },
@@ -133,6 +149,13 @@
           ["adverse_weather mAP50", "0.3223 ± 0.0055", "0.3430 ± 0.0147", "+2.08% gain across all seeds"],
           ["adverse_weather mAP50-95", "0.1753 ± 0.0032", "0.1910 ± 0.0087", "+1.57% tighter localization"],
           ["Automated Test Suite", "pytest test/ -v", "35 / 35 passed", "Entropy, quota & L1 regression verified"]
+        ],
+        adrTitle: "Design Decision · Why Square-Root Quota + 3D IPF / Sinkhorn?",
+        adrSummary:
+          "Pure uncertainty sampling selects visually similar daytime frames, starving rare safety-critical slices like adverse weather and night driving.",
+        adrPoints: [
+          "Why Square-Root Quota (w_k ∝ √N_k)? Uniform allocation over-samples tiny noisy slices, while proportional allocation starves rare weather; square-root weighting is the Pareto midpoint.",
+          "Why 3D IPF / Sinkhorn? Stratifying each axis independently breaks joint marginals; IPF converges simultaneously across (weather, scene, timeofday) with L1 error ≈ 0."
         ]
       },
       vi: {
@@ -153,6 +176,13 @@
           ["adverse_weather mAP50", "0.3223 ± 0.0055", "0.3430 ± 0.0147", "+2.08% vượt Baseline ở mọi seed"],
           ["adverse_weather mAP50-95", "0.1753 ± 0.0032", "0.1910 ± 0.0087", "+1.57% cải thiện độ siết box"],
           ["Kiểm thử tự động", "pytest test/ -v", "35 / 35 passed", "Kiểm định Shannon entropy & sai số L1"]
+        ],
+        adrTitle: "Quyết định Thiết kế · Vì sao chọn Quota Căn bậc hai + IPF / Sinkhorn 3 chiều?",
+        adrSummary:
+          "Chọn mẫu chỉ dựa trên độ bất định (Uncertainty) sẽ gom toàn ảnh ban ngày quen thuộc, bỏ đói các miền hiếm nguy hiểm như mưa tuyết và ban đêm.",
+        adrPoints: [
+          "Vì sao dùng Quota Căn bậc hai (w_k ∝ √N_k)? Chia đều dễ lấy quá nhiều nhiễu ở lát cắt siêu nhỏ, còn chia theo tỷ lệ tự nhiên sẽ bỏ sót thời tiết xấu — căn bậc hai là điểm cân bằng Pareto.",
+          "Vì sao dùng IPF / Sinkhorn 3 chiều? Phân tầng rời rạc từng trục sẽ làm lệch biên 2 trục còn lại; IPF hội tụ đồng thời trên cả 3 trục (weather, scene, timeofday) với sai số L1 ≈ 0."
         ]
       }
     },
@@ -414,6 +444,31 @@
     table.appendChild(tbody);
     tableWrap.appendChild(table);
     csBody.appendChild(tableWrap);
+
+    if (content.adrTitle) {
+      var adrHeading = document.createElement("h4");
+      adrHeading.className = "cs-subhead";
+      adrHeading.textContent = content.adrTitle;
+      csBody.appendChild(adrHeading);
+
+      if (content.adrSummary) {
+        var adrP = document.createElement("p");
+        adrP.className = "cs-summary";
+        adrP.textContent = content.adrSummary;
+        csBody.appendChild(adrP);
+      }
+
+      if (content.adrPoints && content.adrPoints.length) {
+        var adrUl = document.createElement("ul");
+        adrUl.className = "cs-list";
+        content.adrPoints.forEach(function (pt) {
+          var li = document.createElement("li");
+          li.textContent = pt;
+          adrUl.appendChild(li);
+        });
+        csBody.appendChild(adrUl);
+      }
+    }
   }
 
   function openCaseModal(key) {
@@ -750,9 +805,6 @@
 
   function triggerHeroPulse() {
     clearPulseTimers();
-    if (window.PF_HERO_SHOCKWAVE && typeof window.PF_HERO_SHOCKWAVE === "function") {
-      window.PF_HERO_SHOCKWAVE();
-    }
     pulseCounter++;
     var formattedCount = pulseCounter < 10 ? "0" + pulseCounter : String(pulseCounter);
     if (pulseCountEl) {
