@@ -59,7 +59,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
   <script>
     (function () {
       try {
@@ -389,10 +389,10 @@
         <!-- Project Discipline Filter Tabs -->
         <div class="project-filters" aria-label="Filter projects by discipline">
           <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true">
-            <span data-i18n="p.filter.all">All</span> <span class="filter-count">3</span>
+            <span data-i18n="p.filter.all">All</span> <span class="filter-count">4</span>
           </button>
           <button type="button" class="project-filter-btn" data-filter="de" aria-pressed="false">
-            <span data-i18n="p.filter.de">Data Engineering</span> <span class="filter-count">1</span>
+            <span data-i18n="p.filter.de">Data Engineering</span> <span class="filter-count">2</span>
           </button>
           <button type="button" class="project-filter-btn" data-filter="da" aria-pressed="false">
             <span data-i18n="p.filter.da">Data Analytics</span> <span class="filter-count">1</span>
@@ -467,6 +467,73 @@
             <footer class="project-links">
               <button type="button" class="btn-case-study" data-case="p1" data-i18n="p.casestudy">Architecture specs</button>
               <a class="link-arrow" href="https://github.com/nguyendinhtanloc-Org/propmatch-engine/tree/develop" target="_blank" rel="noopener"
+                data-i18n="p.repo" data-i18n-type="html">Repository <span aria-hidden="true">→</span></a>
+            </footer>
+          </article>
+
+          <!-- 02 — Data Engineering (AWS Iceberg Lakehouse) -->
+          <article class="project project-de" aria-labelledby="p4-title">
+            <header class="project-top">
+              <span class="project-cat">Data Engineering · AWS</span>
+              <span class="project-status"><span class="status-dot-pulse status-dot-amber" aria-hidden="true"></span><span data-i18n="p.status.wip">in progress</span></span>
+            </header>
+            <h3 id="p4-title" class="project-name" data-i18n="p4.name">GHN Logistics Serverless Lakehouse (Apache Iceberg)</h3>
+            <p class="project-problem" data-i18n="p4.problem">
+              Real-time GHN delivery webhooks arrive out-of-order and with duplicates beyond SQS dedup windows — requiring an ACID Medallion Lakehouse that guarantees zero double-counting and zero PII leakage into BI KPIs.
+            </p>
+            <p class="project-impl" data-i18n="p4.impl" data-i18n-type="html">
+              Owned the core <strong>Apache Iceberg Lakehouse</strong> module (5-member AWS workshop): Bronze → Staging → Silver (<code>order_events</code>, <code>orders</code> via Two-Level State Machine <code>MERGE INTO</code>) → Gold <code>delivery_kpis</code> on Trino 435 / Athena v3, automated via AWS CDK Step Functions (<code>OPTIMIZE BIN_PACK</code> &amp; <code>VACUUM</code>).
+            </p>
+            <p class="project-tech" aria-label="Technologies">
+              <span class="tech-label" data-i18n="p.techlabel">stack</span>
+              Apache Iceberg · Amazon Athena v3 · Trino · AWS CDK · Step Functions · Glue Catalog · MinIO / S3
+            </p>
+            <div class="pipeline-flow" aria-label="Pipeline Architecture Flow">
+              <span class="flow-label" data-i18n="p.flowlabel">Pipeline Architecture</span>
+              <div class="flow-track">
+                <div class="flow-step">
+                  <span class="flow-step-idx">01</span>
+                  <span class="flow-step-name">S3 / MinIO</span>
+                  <span class="flow-step-sub">Bronze JSON</span>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-step">
+                  <span class="flow-step-idx">02</span>
+                  <span class="flow-step-name">Staging</span>
+                  <span class="flow-step-sub">Decimal &amp; Rank</span>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-step flow-step-highlight">
+                  <span class="flow-step-idx">03</span>
+                  <span class="flow-step-name">Iceberg Silver</span>
+                  <span class="flow-step-sub">MERGE State</span>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-step">
+                  <span class="flow-step-idx">04</span>
+                  <span class="flow-step-name">Gold KPIs</span>
+                  <span class="flow-step-sub">0 PII Columns</span>
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-step">
+                  <span class="flow-step-idx">05</span>
+                  <span class="flow-step-name">Athena / CDK</span>
+                  <span class="flow-step-sub">Step Functions</span>
+                </div>
+              </div>
+            </div>
+            <p class="project-result">
+              <span class="result-label" data-i18n="p.resultlabel">Target estimate</span>
+              <span data-i18n="p4.result" data-i18n-type="html">100% idempotent MERGE replay (rows=1 under duplicate webhooks), zero PII in Gold <code>delivery_kpis</code>, and serverless SQL replacing Glue PySpark</span>
+            </p>
+            <div class="evidence" aria-label="Lakehouse verification run log">
+              <span class="ev-label" data-i18n="p4.evlabel">aws-workshop · module 03 lakehouse</span>
+              <p class="ev-line"><span class="ev-prompt">$</span> python3 scripts/run_lakehouse_local.py --gold --maintain</p>
+              <p class="ev-line"><span class="ev-mute" data-i18n="p4.evl2">Silver &amp; Gold MERGE INTO pass · OPTIMIZE BIN_PACK + expire_snapshots verified</span></p>
+            </div>
+            <footer class="project-links">
+              <button type="button" class="btn-case-study" data-case="p4" data-i18n="p.casestudy">Architecture specs</button>
+              <a class="link-arrow" href="https://github.com/nguyendinhtanloc-Org/aws-workshop" target="_blank" rel="noopener"
                 data-i18n="p.repo" data-i18n-type="html">Repository <span aria-hidden="true">→</span></a>
             </footer>
           </article>
@@ -1077,11 +1144,11 @@
     </div>
   </div>
 
-  <script src="js/i18n.js?v=17" defer></script>
+  <script src="js/i18n.js?v=19" defer></script>
   <script src="js/endorsements.js?v=16" defer></script>
   <script src="js/theme.js?v=16" defer></script>
   <script src="js/navigation.js?v=16" defer></script>
-  <script src="js/modal.js?v=18" defer></script>
+  <script src="js/modal.js?v=19" defer></script>
   <script src="js/contact-form.js?v=16" defer></script>
   <script src="js/project-filter.js?v=16" defer></script>
   <script src="js/terminal-runner.js?v=16" defer></script>

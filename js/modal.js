@@ -128,6 +128,62 @@
         ]
       }
     },
+    p4: {
+      cat: "Data Engineering · AWS Serverless Iceberg",
+      repo: "https://github.com/nguyendinhtanloc-Org/aws-workshop",
+      en: {
+        title: "GHN Logistics Serverless Lakehouse (Apache Iceberg)",
+        summary:
+          "Owned Module 03 (Data Lakehouse Core & Apache Iceberg) in a 5-member AWS Workshop building a real-time Giao Hàng Nhanh (GHN) analytics platform. Transforms raw delivery webhooks from Bronze → Staging → Silver → Gold using pure serverless SQL MERGE INTO on Trino 435 (local) and Amazon Athena Engine v3 (AWS CDK).",
+        highlightsTitle: "Core Lakehouse Ownership & Guarantees",
+        highlights: [
+          "Medallion Apache Iceberg Tables: Authored DDL/DML for bronze_staging.normalized_orders, append-only silver order_events, Two-Level State Machine silver orders (is_terminal > delivery_attempt > phase_rank > updated_at), and zero-PII gold delivery_kpis.",
+          "Strict Idempotency Under Replay: Verified via verify_webhook_replay.py that duplicate webhooks bypassing SQS 5-minute dedup windows still produce exact rows=1 in Silver and Gold.",
+          "Automated IaC & Table Maintenance: Built AWS CDK AnalyticsStack (Glue Data Catalog, Athena v3 Workgroup, hourly LakehouseCurationStateMachine at :15, and daily 02:00 ICT LakehouseMaintenanceStateMachine running OPTIMIZE BIN_PACK & VACUUM)."
+        ],
+        tableTitle: "Local Docker Mirror vs. AWS CDK Production Stack",
+        headers: ["Component", "Local Dev (Docker)", "AWS Production (CDK AnalyticsStack)"],
+        rows: [
+          ["Object Storage", "MinIO (warehouse, ghn-analytics-bronze)", "Amazon S3 (CuratedBucket + AthenaResultsBucket)"],
+          ["Table Catalog", "Iceberg REST Catalog (:8181)", "AWS Glue Data Catalog (ghn_analytics, bronze_staging)"],
+          ["SQL Compute Engine", "Trino 435 (:8080, Athena v3 syntax parity)", "Amazon Athena Engine v3 Workgroup (ghn-analytics)"],
+          ["Orchestration", "run_lakehouse_local.py --gold --maintain", "2 AWS Step Functions + EventBridge (hourly :15 & 02:00 ICT)"]
+        ],
+        adrTitle: "Architecture Trade-off (ADR 003 & 005) · Why Serverless Athena v3 + Iceberg over Glue PySpark / Redshift?",
+        adrSummary:
+          "For event-driven logistics analytics with moderate hourly volume, running Glue PySpark DPUs or provisioned Redshift clusters creates idle compute burn and slow JVM startup.",
+        adrPoints: [
+          "Pay-Per-Query Serverless SQL: Athena Engine v3 executes native Iceberg MERGE INTO, OPTIMIZE BIN_PACK, and VACUUM with zero cluster provisioning.",
+          "100% Local-Cloud Syntax Parity: Trino 435 shares the same SQL engine foundation as Athena v3, allowing full offline unit & integration testing (test_lakehouse_projection.py, test_analytics_stack.py) at $0 cost."
+        ]
+      },
+      vi: {
+        title: "GHN Logistics Serverless Lakehouse (Apache Iceberg)",
+        summary:
+          "Phụ trách Module 03 (Data Lakehouse Core & Apache Iceberg) trong dự án nhóm 5 thành viên AWS Workshop xây dựng nền tảng phân tích vận đơn Giao Hàng Nhanh (GHN). Chuyển hóa dữ liệu từ Bronze → Staging → Silver → Gold hoàn toàn bằng Serverless SQL MERGE INTO trên Trino 435 (local) và Amazon Athena Engine v3 (AWS CDK).",
+        highlightsTitle: "Phạm vi Phụ trách & Cam kết Kiến trúc Lakehouse",
+        highlights: [
+          "Thiết kế Bảng Medallion Apache Iceberg: Xây dựng toàn bộ DDL/DML cho bronze_staging.normalized_orders, bảng lịch sử bất biến order_events, bảng trạng thái orders áp dụng Two-Level State Machine (is_terminal > delivery_attempt > phase_rank > updated_at) và bảng Gold delivery_kpis (0 cột PII).",
+          "Đảm bảo Idempotency khi Replay Webhook: Kiểm chứng qua verify_webhook_replay.py rằng dù bắn lặp webhook vượt cửa sổ dedup 5 phút của SQS, tầng Silver và Gold vẫn giữ chính xác rows=1.",
+          "Tự động hóa Hạ tầng IaC & Bảo trì: Xây dựng AWS CDK AnalyticsStack gồm Glue Data Catalog, Athena v3 Workgroup, 2 Step Functions (Curation chạy mỗi giờ lúc :15 và Maintenance chạy OPTIMIZE BIN_PACK & VACUUM lúc 02:00 ICT)."
+        ],
+        tableTitle: "Đối chiếu Môi trường Local (Docker) & AWS CDK",
+        headers: ["Thành phần", "Môi trường Local (Docker)", "Hạ tầng AWS (CDK AnalyticsStack)"],
+        rows: [
+          ["Lưu trữ Object", "MinIO (warehouse, ghn-analytics-bronze)", "Amazon S3 (CuratedBucket + AthenaResultsBucket)"],
+          ["Metadata Catalog", "Iceberg REST Catalog (:8181)", "AWS Glue Data Catalog (ghn_analytics, bronze_staging)"],
+          ["SQL Compute Engine", "Trino 435 (:8080, khớp cú pháp Athena v3)", "Amazon Athena Engine v3 Workgroup (ghn-analytics)"],
+          ["Điều phối & Bảo trì", "run_lakehouse_local.py --gold --maintain", "2 AWS Step Functions + EventBridge (mỗi giờ :15 & 02:00 ICT)"]
+        ],
+        adrTitle: "Quyết định Kiến trúc (ADR 003 & 005) · Vì sao chọn Serverless Athena v3 + Iceberg thay vì Glue PySpark / Redshift?",
+        adrSummary:
+          "Với lưu lượng vận đơn cập nhật theo giờ, việc duy trì cụm AWS Glue PySpark hoặc Redshift tốn chi phí chờ (idle cost) và thời gian khởi động JVM lâu.",
+        adrPoints: [
+          "Serverless SQL trả tiền theo lượng quét: Athena Engine v3 thực thi trực tiếp Iceberg MERGE INTO, OPTIMIZE BIN_PACK và VACUUM mà không cần cấp phát cluster.",
+          "Đồng nhất 100% giữa Local và Cloud: Trino 435 cùng nền tảng SQL với Athena v3, cho phép kiểm thử đầy đủ offline (test_lakehouse_projection.py, test_analytics_stack.py) với chi phí $0."
+        ]
+      }
+    },
     p3: {
       cat: "Computer Vision · Active Learning (Completed)",
       repo: "https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning",

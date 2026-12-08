@@ -94,6 +94,15 @@ window.PF_I18N = (function () {
       "Không mất dữ liệu âm thầm (cách ly DLQ + Review Queue), 0% gộp nhầm thực thể ở tầng Gold và replay tái lập 100% từ tầng Raw",
     "p1.evlabel": "lakehouse · nhánh develop",
     "p1.evl2": "raw → silver GeoParquet → ER đa tầng & chấm điểm Z-score/IQR → gold",
+    "p4.name": "GHN Logistics Serverless Lakehouse (Apache Iceberg)",
+    "p4.problem":
+      "Webhook vận đơn GHN thời gian thực đến sai thứ tự và trùng lặp vượt cửa sổ dedup 5 phút của SQS — cần Lakehouse Medallion chuẩn ACID đảm bảo không đếm trùng và không rò rỉ PII sang bảng KPI.",
+    "p4.impl":
+      "Phụ trách toàn bộ <strong>Module 03 — Apache Iceberg Lakehouse</strong> (nhóm 5 thành viên AWS Workshop): Bronze → Staging → Silver (<code>order_events</code>, <code>orders</code> dùng <code>MERGE INTO</code> theo Two-Level State Machine) → Gold <code>delivery_kpis</code> trên Trino 435 / Athena v3, tự động hóa qua AWS CDK Step Functions (<code>OPTIMIZE BIN_PACK</code> &amp; <code>VACUUM</code>).",
+    "p4.result":
+      "MERGE idempotent 100% khi bắn lặp webhook (giữ đúng rows=1), 0 cột PII tại Gold <code>delivery_kpis</code> và thay thế Glue PySpark bằng Serverless SQL",
+    "p4.evlabel": "aws-workshop · module 03 lakehouse",
+    "p4.evl2": "Silver & Gold MERGE INTO pass · kiểm định OPTIMIZE BIN_PACK + expire_snapshots",
     "p2.name": "Dashboard hỗ trợ quyết định",
     "p2.problem":
       "Stack báo cáo trả lời đúng câu hỏi mà cấp quản lý thật sự hỏi — không phải câu " +
