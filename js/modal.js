@@ -129,60 +129,90 @@
       }
     },
     p3: {
-      cat: "Computer Vision · Active Learning",
-      repo: "https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning/tree/develop",
+      cat: "Computer Vision · Active Learning (Completed)",
+      repo: "https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning",
       en: {
         title: "Metadata-Stratified Active Learning (BDD100K)",
         summary:
-          "Addresses Batch Diversity Collapse in autonomous-driving object detection by combining box-level uncertainty filtering with multi-dimensional physical metadata stratification across weather, scene, and timeofday.",
-        highlightsTitle: "3-Stage Sampling Pipeline",
+          "Specialized Data Engineering capstone at HCMUTE (Advisor: Dr. Nguyen Thanh Tuan). Solves Batch Diversity Collapse in autonomous-driving object detection by combining box-level uncertainty filtering with 3D physical metadata stratification across weather, scene, and timeofday.",
+        highlightsTitle: "3-Stage Sampling Pipeline & Ablation Proof",
         highlights: [
-          "Stage 1 — Hybrid Top-K Uncertainty Filtering: isolates high-uncertainty candidate frames from unlabeled pool using box-level confidence and class entropy.",
-          "Stage 2 — Square-Root Frequency Quota (w_k ∝ √N_k): achieves Pareto-optimal balance between natural distribution and rare-domain boosting.",
-          "Stage 3 — 3D Iterative Proportional Fitting (IPF / Sinkhorn): enforces simultaneous marginal constraints on (weather, scene, timeofday) with L1 error ≈ 0."
+          "Stage 1 — Hybrid Top-K Uncertainty Filtering: isolates high-uncertainty candidate frames from unlabeled BDD100K pool using box confidence and class entropy.",
+          "Stage 2 — Square-Root Frequency Quota (w_k ∝ √N_k): outperforms 5 ablation modes on seed 42 with highest entropy (5.1261 bits, +39.8%) and best adverse_weather mAP50 (0.334).",
+          "Stage 3 — Capacity-Constrained 3D IPF / Sinkhorn: enforces simultaneous 3D marginal constraints with L1 ≤ 4 (vs. L1 = 122–276 for Inverse/Equal quotas that exceed rare-stratum capacity)."
         ],
-        tableTitle: "BDD100K Benchmark (3 Seeds: 42, 123, 456 · 2,000 Test Images)",
-        headers: ["Metric", "Baseline (Uncertainty)", "Stratified (Ours)", "Statistical Proof"],
+        tableTitle: "BDD100K Benchmark (3 Seeds: 42, 123, 456 · 2,000 Fixed Test Images)",
+        figuresTitle: "Experimental Charts (3 Seeds & Quota Ablation)",
+        figures: [
+          {
+            src: "assets/images/projects/bdd100k-entropy-by-round.png",
+            alt: "Batch Shannon entropy by Active Learning round: Baseline vs Stratified across 3 seeds",
+            caption: "Fig 1. Batch Entropy across AL rounds — Baseline collapses to 3.70 bits while Stratified reaches 5.20 bits (p = 0.00076)."
+          },
+          {
+            src: "assets/images/projects/bdd100k-quota-l1.png",
+            alt: "Quota L1 marginal error across weather, scene, and timeofday: Equal vs Inverse vs Sqrt",
+            caption: "Fig 2. Capacity-Constrained 3D IPF L1 error — Sqrt keeps L1 ≤ 4 vs. 122–276 for Equal/Inverse."
+          }
+        ],
+        headers: ["Metric", "Baseline (Uncertainty)", "Stratified (Ours)", "Statistical Proof / Note"],
         rows: [
           ["Batch Entropy (Round 1)", "3.8366 ± 0.0353 bits", "5.2031 ± 0.0494 bits", "t = 36.26, p = 0.00076 (d = 20.93)"],
           ["Batch Entropy (Round 2)", "3.7010 ± 0.0909 bits", "5.0640 ± 0.0605 bits", "t = 16.82, p = 0.00352 (d = 9.71)"],
-          ["adverse_weather mAP50", "0.3223 ± 0.0055", "0.3430 ± 0.0147", "+2.08% gain across all seeds"],
-          ["adverse_weather mAP50-95", "0.1753 ± 0.0032", "0.1910 ± 0.0087", "+1.57% tighter localization"],
+          ["adverse_weather mAP50", "0.3223 ± 0.0055", "0.3430 ± 0.0147", "+2.08% gain across all 3 seeds"],
+          ["Overall mAP50 (Round 2)", "0.3775 ± 0.0009", "0.3655 ± 0.0062", "-0.0120 rare-domain safety trade-off"],
+          ["Overall mAP50-95 (Round 2)", "0.2026 ± 0.0019", "0.1958 ± 0.0043", "-0.0068 (-3.4%) strict-IoU trade-off"],
           ["Automated Test Suite", "pytest test/ -v", "35 / 35 passed", "Entropy, quota & L1 regression verified"]
         ],
-        adrTitle: "Design Decision · Why Square-Root Quota + 3D IPF / Sinkhorn?",
+        adrTitle: "Design Decision · Why Square-Root Quota + Capacity-Constrained 3D IPF?",
         adrSummary:
           "Pure uncertainty sampling selects visually similar daytime frames, starving rare safety-critical slices like adverse weather and night driving.",
         adrPoints: [
-          "Why Square-Root Quota (w_k ∝ √N_k)? Uniform allocation over-samples tiny noisy slices, while proportional allocation starves rare weather; square-root weighting is the Pareto midpoint.",
-          "Why 3D IPF / Sinkhorn? Stratifying each axis independently breaks joint marginals; IPF converges simultaneously across (weather, scene, timeofday) with L1 error ≈ 0."
+          "Why Square-Root Quota (w_k ∝ √N_k)? Across 5 ablation modes, Inverse/Equal quotas exceed rare-cell pool capacity (spiking L1 error to 122–276), while Proportional starves rare slices. Sqrt is the Pareto optimum (L1 ≤ 4).",
+          "Why Capacity-Constrained 3D IPF / Sinkhorn? Stratifying each axis independently breaks joint marginals; capacity-clamped IPF balances (weather, scene, timeofday) simultaneously while respecting real pool limits.",
+          "Honest Trade-off: Deliberately trades -1.2% overall mAP50 on abundant clear-daytime frames to gain +2.08% mAP50 on safety-critical adverse_weather."
         ]
       },
       vi: {
         title: "Active Learning phân tầng theo Metadata (BDD100K)",
         summary:
-          "Khắc phục hiện tượng Sụp đổ độ đa dạng (Batch Diversity Collapse) khi chọn mẫu gán nhãn cho xe tự hành bằng thuật toán phân tầng đa chiều theo Metadata vật lý (weather, scene, timeofday) kết hợp YOLOv8n.",
-        highlightsTitle: "Quy trình Chọn mẫu 3 Giai đoạn",
+          "Tiểu luận chuyên ngành Kỹ thuật Dữ liệu tại HCMUTE (GVHD: TS. Nguyễn Thanh Tuấn). Khắc phục hiện tượng Sụp đổ độ đa dạng (Batch Diversity Collapse) cho phát hiện vật thể xe tự hành bằng phân tầng đa chiều theo Metadata vật lý (weather, scene, timeofday) kết hợp YOLOv8n.",
+        highlightsTitle: "Quy trình Chọn mẫu 3 Giai đoạn & Kiểm định Ablation",
         highlights: [
           "Giai đoạn 1 — Lọc khó đa tầng (Hybrid Top-K Filtering): Chọn tập ứng viên có độ bất định bounding-box và entropy phân phối lớp cao nhất.",
-          "Giai đoạn 2 — Phân bổ Quota Căn bậc hai tần suất (w_k ∝ √N_k): Cân bằng Pareto tối ưu giữa tần suất tự nhiên và ưu tiên miền hiếm.",
-          "Giai đoạn 3 — Cân bằng biên 3 chiều bằng IPF / Sinkhorn: Giải bài toán ràng buộc đồng thời trên 3 trục (weather, scene, timeofday) với sai số L1 ≈ 0."
+          "Giai đoạn 2 — Phân bổ Quota Căn bậc hai tần suất (w_k ∝ √N_k): Dẫn đầu 5 cấu hình ablation (seed 42) với entropy cao nhất (5.1261 bits, +39.8%) và mAP50 miền adverse_weather cao nhất (0.334).",
+          "Giai đoạn 3 — Cân bằng biên 3 chiều IPF / Sinkhorn có giới hạn sức chứa: Đạt sai số biên L1 ≤ 4 (so với L1 = 122–276 ở Inverse/Equal do vượt sức chứa stratum hiếm)."
         ],
-        tableTitle: "Kết quả Thực nghiệm BDD100K (3 Seeds: 42, 123, 456 · 2.000 ảnh Test)",
-        headers: ["Chỉ số thực nghiệm", "Baseline (Uncertainty)", "Stratified (Đề xuất)", "Kiểm định thống kê"],
+        tableTitle: "Kết quả Thực nghiệm BDD100K (3 Seeds: 42, 123, 456 · 2.000 ảnh Test cố định)",
+        figuresTitle: "Biểu đồ Kết quả Thực nghiệm (3 Seeds & Ablation Quota)",
+        figures: [
+          {
+            src: "assets/images/projects/bdd100k-entropy-by-round.png",
+            alt: "Biểu đồ Entropy batch theo vòng Active Learning giữa Baseline và Stratified qua 3 seeds",
+            caption: "Hình 1. Entropy theo vòng AL — Baseline sụp đổ xuống 3.70 bits trong khi Stratified đạt 5.20 bits (p = 0.00076)."
+          },
+          {
+            src: "assets/images/projects/bdd100k-quota-l1.png",
+            alt: "Biểu đồ sai số biên L1 theo trường weather, scene, timeofday giữa Equal, Inverse và Sqrt",
+            caption: "Hình 2. Sai số biên 3 chiều IPF/Sinkhorn — cấu hình Sqrt đạt L1 ≤ 4 so với 122–276 ở Equal/Inverse."
+          }
+        ],
+        headers: ["Chỉ số thực nghiệm", "Baseline (Uncertainty)", "Stratified (Đề xuất)", "Kiểm định thống kê / Ghi chú"],
         rows: [
           ["Entropy Batch Round 1", "3.8366 ± 0.0353 bits", "5.2031 ± 0.0494 bits", "t = 36.26, p = 0.00076 (d = 20.93)"],
           ["Entropy Batch Round 2", "3.7010 ± 0.0909 bits", "5.0640 ± 0.0605 bits", "t = 16.82, p = 0.00352 (d = 9.71)"],
-          ["adverse_weather mAP50", "0.3223 ± 0.0055", "0.3430 ± 0.0147", "+2.08% vượt Baseline ở mọi seed"],
-          ["adverse_weather mAP50-95", "0.1753 ± 0.0032", "0.1910 ± 0.0087", "+1.57% cải thiện độ siết box"],
+          ["adverse_weather mAP50", "0.3223 ± 0.0055", "0.3430 ± 0.0147", "+2.08% vượt Baseline ở cả 3 seeds"],
+          ["Overall mAP50 (Round 2)", "0.3775 ± 0.0009", "0.3655 ± 0.0062", "-0.0120 (Đánh đổi an toàn miền hiếm)"],
+          ["Overall mAP50-95 (Round 2)", "0.2026 ± 0.0019", "0.1958 ± 0.0043", "-0.0068 (-3.4% trên IoU khắt khe)"],
           ["Kiểm thử tự động", "pytest test/ -v", "35 / 35 passed", "Kiểm định Shannon entropy & sai số L1"]
         ],
         adrTitle: "Quyết định Thiết kế · Vì sao chọn Quota Căn bậc hai + IPF / Sinkhorn 3 chiều?",
         adrSummary:
           "Chọn mẫu chỉ dựa trên độ bất định (Uncertainty) sẽ gom toàn ảnh ban ngày quen thuộc, bỏ đói các miền hiếm nguy hiểm như mưa tuyết và ban đêm.",
         adrPoints: [
-          "Vì sao dùng Quota Căn bậc hai (w_k ∝ √N_k)? Chia đều dễ lấy quá nhiều nhiễu ở lát cắt siêu nhỏ, còn chia theo tỷ lệ tự nhiên sẽ bỏ sót thời tiết xấu — căn bậc hai là điểm cân bằng Pareto.",
-          "Vì sao dùng IPF / Sinkhorn 3 chiều? Phân tầng rời rạc từng trục sẽ làm lệch biên 2 trục còn lại; IPF hội tụ đồng thời trên cả 3 trục (weather, scene, timeofday) với sai số L1 ≈ 0."
+          "Vì sao dùng Quota Căn bậc hai (w_k ∝ √N_k)? Trong ablation 5 cấu hình, Inverse/Equal vượt sức chứa tầng hiếm làm sai số L1 vọt lên 122–276, còn chia tỷ lệ tự nhiên bỏ sót thời tiết xấu — Sqrt đạt điểm tối ưu Pareto (L1 ≤ 4).",
+          "Vì sao dùng IPF / Sinkhorn 3 chiều có chặn sức chứa? Phân tầng rời từng trục sẽ làm lệch biên 2 trục còn lại; IPF có chặn trần cell cân bằng đồng thời (weather, scene, timeofday) sát thực tế.",
+          "Đánh đổi minh bạch: Chấp nhận giảm nhẹ -1.2% Overall mAP50 trên miền phổ biến để tăng +2.08% mAP50 trên miền an toàn trọng yếu adverse_weather."
         ]
       }
     },
@@ -444,6 +474,41 @@
     table.appendChild(tbody);
     tableWrap.appendChild(table);
     csBody.appendChild(tableWrap);
+
+    if (content.figures && content.figures.length) {
+      if (content.figuresTitle) {
+        var fTitle = document.createElement("h4");
+        fTitle.className = "cs-subhead";
+        fTitle.textContent = content.figuresTitle;
+        csBody.appendChild(fTitle);
+      }
+      var figGrid = document.createElement("div");
+      figGrid.className = "cs-figures-grid";
+      content.figures.forEach(function (fig) {
+        var figure = document.createElement("figure");
+        figure.className = "cs-figure";
+        var link = document.createElement("a");
+        link.href = fig.src;
+        link.target = "_blank";
+        link.rel = "noopener";
+        var img = document.createElement("img");
+        img.src = fig.src;
+        img.alt = fig.alt || "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.className = "cs-figure-img";
+        link.appendChild(img);
+        figure.appendChild(link);
+        if (fig.caption) {
+          var cap = document.createElement("figcaption");
+          cap.className = "cs-figure-cap";
+          cap.textContent = fig.caption;
+          figure.appendChild(cap);
+        }
+        figGrid.appendChild(figure);
+      });
+      csBody.appendChild(figGrid);
+    }
 
     if (content.adrTitle) {
       var adrHeading = document.createElement("h4");

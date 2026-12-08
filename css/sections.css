@@ -871,6 +871,22 @@
   background: #f59e0b;
 }
 
+.status-dot-green {
+  background: #10b981;
+}
+
+.project-status-done {
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+[data-theme="dark"] .project-status-done {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(16, 185, 129, 0.12);
+}
+
 .status-dot-blue {
   background: #3b82f6;
   opacity: 0.75;

@@ -79,6 +79,7 @@ window.PF_I18N = (function () {
     "projects.note":
       "Lakehouse tách rời Compute & Storage, phân tích hỗ trợ quyết định và Active Learning phân tầng theo Metadata.",
     "p.status.wip": "đang thực hiện",
+    "p.status.done": "hoàn thành",
     "p.techlabel": "công nghệ",
     "p.flowlabel": "Kiến trúc luồng dữ liệu",
     "p.resultlabel": "Mục tiêu & kiểm định",
@@ -108,11 +109,11 @@ window.PF_I18N = (function () {
     "p3.problem":
       "Chọn mẫu theo độ bất định truyền thống trong phát hiện vật thể xe tự hành bị sụp đổ độ đa dạng (Batch Diversity Collapse), làm suy giảm mAP ở các lát cắt hiếm (thời tiết xấu, ban đêm).",
     "p3.impl":
-      "Lọc khó Hybrid Top-K, phân bổ quota căn bậc hai tần suất và cân bằng biên 3 chiều IPF / Sinkhorn (weather, scene, timeofday) huấn luyện trên YOLOv8n.",
+      "Lọc khó Hybrid Top-K, phân bổ quota căn bậc hai (w_k ∝ √N_k) và cân bằng biên 3 chiều IPF / Sinkhorn có giới hạn sức chứa (L1 ≤ 4 trên weather, scene, timeofday) huấn luyện YOLOv8n trên Kaggle GPU T4.",
     "p3.result":
-      "+2.08% mAP<sub>50</sub> trên miền adverse_weather; Shannon entropy đạt 5.20 so với 3.84 bits (p = 0.00076, Cohen's d = 20.93)",
-    "p3.evlabel": "bdd100k · kiểm định 3 seeds",
-    "p3.evl2": "35/35 unit tests pass · adverse_weather mAP50: 0.3430 vs 0.3223 (+2.08%)",
+      "+2.08% mAP<sub>50</sub> trên miền adverse_weather ở cả 3 seeds; Shannon entropy đạt 5.20 so với 3.84 bits (p = 0.00076, Cohen's d = 20.93)",
+    "p3.evlabel": "bdd100k · 3 seeds · 35/35 tests",
+    "p3.evl2": "35/35 tests pass · adverse_weather mAP50: 0.3430 vs 0.3223 (+2.08%) · L1 ≤ 4",
     "projects.more.a": "Thêm dự án khác trên",
     "projects.more.b": "— gồm môn học và các project tooling.",
     "bento.pitch.k": "Tóm tắt 30s",

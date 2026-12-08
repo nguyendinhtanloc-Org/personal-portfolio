@@ -59,7 +59,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script>
     (function () {
       try {
@@ -545,14 +545,14 @@
           <article class="project project-cv" aria-labelledby="p3-title">
             <header class="project-top">
               <span class="project-cat">Computer Vision</span>
-              <span class="project-status"><span class="status-dot-pulse status-dot-amber" aria-hidden="true"></span><span data-i18n="p.status.wip">in progress</span></span>
+              <span class="project-status project-status-done"><span class="status-dot-pulse status-dot-green" aria-hidden="true"></span><span data-i18n="p.status.done">completed</span></span>
             </header>
             <h3 id="p3-title" class="project-name" data-i18n="p3.name">Metadata-Stratified Active Learning (BDD100K)</h3>
             <p class="project-problem" data-i18n="p3.problem">
               Standard uncertainty sampling in autonomous-driving object detection suffers from batch diversity collapse, degrading mAP on rare safety-critical slices (adverse weather, night).
             </p>
             <p class="project-impl" data-i18n="p3.impl">
-              Hybrid Top-K uncertainty filtering, square-root frequency quota allocation, and 3D Iterative Proportional Fitting (IPF / Sinkhorn) across weather, scene, and timeofday with YOLOv8n.
+              Hybrid Top-K uncertainty filtering, square-root quota (w_k ∝ √N_k), and Capacity-Constrained 3D IPF / Sinkhorn (L1 ≤ 4 across weather, scene, timeofday) with YOLOv8n on Kaggle T4.
             </p>
             <p class="project-tech" aria-label="Technologies">
               <span class="tech-label" data-i18n="p.techlabel">stack</span>
@@ -594,16 +594,16 @@
             </div>
             <p class="project-result">
               <span class="result-label" data-i18n="p.resultlabel">Target estimate</span>
-              <span data-i18n="p3.result" data-i18n-type="html">+2.08% mAP<sub>50</sub> on adverse_weather domain; batch Shannon entropy reaches 5.20 vs 3.84 bits (p = 0.00076, Cohen's d = 20.93)</span>
+              <span data-i18n="p3.result" data-i18n-type="html">+2.08% mAP<sub>50</sub> on adverse_weather across all 3 seeds; batch Shannon entropy 5.20 vs 3.84 bits (p = 0.00076, Cohen's d = 20.93)</span>
             </p>
             <div class="evidence" aria-label="Experimental verification log">
-              <span class="ev-label" data-i18n="p3.evlabel">bdd100k · 3 seeds verified</span>
+              <span class="ev-label" data-i18n="p3.evlabel">bdd100k · 3 seeds · 35/35 tests</span>
               <p class="ev-line"><span class="ev-prompt">$</span> pytest test/ -v &amp;&amp; bash scripts/run_stratify.sh</p>
-              <p class="ev-line"><span class="ev-mute" data-i18n="p3.evl2">35/35 unit tests pass · adverse_weather mAP50: 0.3430 vs 0.3223 (+2.08%)</span></p>
+              <p class="ev-line"><span class="ev-mute" data-i18n="p3.evl2">35/35 passed · adverse_weather mAP50: 0.3430 vs 0.3223 (+2.08%) · L1 ≤ 4</span></p>
             </div>
             <footer class="project-links">
               <button type="button" class="btn-case-study" data-case="p3" data-i18n="p.casestudy">Architecture specs</button>
-              <a class="link-arrow" href="https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning/tree/develop" target="_blank" rel="noopener"
+              <a class="link-arrow" href="https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning" target="_blank" rel="noopener"
                 data-i18n="p.repo" data-i18n-type="html">Repository <span aria-hidden="true">→</span></a>
             </footer>
           </article>
@@ -1077,11 +1077,11 @@
     </div>
   </div>
 
-  <script src="js/i18n.js?v=16" defer></script>
+  <script src="js/i18n.js?v=17" defer></script>
   <script src="js/endorsements.js?v=16" defer></script>
   <script src="js/theme.js?v=16" defer></script>
   <script src="js/navigation.js?v=16" defer></script>
-  <script src="js/modal.js?v=16" defer></script>
+  <script src="js/modal.js?v=18" defer></script>
   <script src="js/contact-form.js?v=16" defer></script>
   <script src="js/project-filter.js?v=16" defer></script>
   <script src="js/terminal-runner.js?v=16" defer></script>
