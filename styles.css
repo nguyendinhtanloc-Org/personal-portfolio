@@ -10,8 +10,8 @@
    - css/print.css       : Executive summary print & PDF export stylesheet
    ============================================================ */
 
-@import url("css/variables.css?v=16");
-@import url("css/base.css?v=16");
-@import url("css/components.css?v=18");
-@import url("css/sections.css?v=19");
-@import url("css/print.css?v=16");
+@import url("css/variables.css?v=20");
+@import url("css/base.css?v=20");
+@import url("css/components.css?v=20");
+@import url("css/sections.css?v=20");
+@import url("css/print.css?v=20");

@@ -31,7 +31,7 @@ window.PF_I18N = (function () {
       "Định hướng chuyên sâu vào Data Engineering (DE), Data Analytics (DA) và Computer Vision (CV); " +
       "hiện đang tìm kiếm cơ hội thực tập thực tế tại TP.HCM & Đồng Nai.",
     "hero.cta.primary": "Xem dự án",
-    "hero.cta.about": "Giới thiệu",
+    "hero.cta.resume": "Xem CV (PDF) <span aria-hidden=\"true\">↗</span>",
     "hero.figcap":
       "<span class=\"fig-label\">Kiến trúc</span> — pipeline tiêu biểu tôi thiết kế và kiểm thử: " +
       "source → stream → store, nhánh model nhận dữ liệu từ stream.",
@@ -82,7 +82,7 @@ window.PF_I18N = (function () {
     "p.status.done": "hoàn thành",
     "p.techlabel": "công nghệ",
     "p.flowlabel": "Kiến trúc luồng dữ liệu",
-    "p.resultlabel": "Mục tiêu & kiểm định",
+    "p.resultlabel": "Kết quả & kiểm định",
     "p.casestudy": "Chi tiết kiến trúc",
     "p.repo": 'Mã nguồn <span aria-hidden="true">→</span>',
     "p1.name": "PropMatch Engine — Lakehouse hợp nhất & chấm điểm BĐS",
@@ -103,17 +103,6 @@ window.PF_I18N = (function () {
       "MERGE idempotent 100% khi bắn lặp webhook (giữ đúng rows=1), 0 cột PII tại Gold <code>delivery_kpis</code> và thay thế Glue PySpark bằng Serverless SQL",
     "p4.evlabel": "aws-workshop · module 03 lakehouse",
     "p4.evl2": "Silver & Gold MERGE INTO pass · kiểm định OPTIMIZE BIN_PACK + expire_snapshots",
-    "p2.name": "Dashboard hỗ trợ quyết định",
-    "p2.problem":
-      "Stack báo cáo trả lời đúng câu hỏi mà cấp quản lý thật sự hỏi — không phải câu " +
-      "dễ vẽ chart — trên một warehouse Medallion.",
-    "p2.impl":
-      "Model dbt gold feeding Metabase; prototype bằng Pandas (kỷ luật dtype/memory) " +
-      "trước khi đẩy phần nặng sang SQL và Spark.",
-    "p2.result":
-      "Một query thay N spreadsheet ad-hoc; refresh tầng gold là idempotent",
-    "p2.evlabel": "dbt · đang chờ dữ liệu thật",
-    "p2.evl2": "sẽ hiện: số model pass, kiểm tra idempotency",
     "p3.name": "Active Learning phân tầng theo Metadata (BDD100K)",
     "p3.problem":
       "Chọn mẫu theo độ bất định truyền thống trong phát hiện vật thể xe tự hành bị sụp đổ độ đa dạng (Batch Diversity Collapse), làm suy giảm mAP ở các lát cắt hiếm (thời tiết xấu, ban đêm).",
@@ -146,7 +135,7 @@ window.PF_I18N = (function () {
     "tl1.title": "Thực tập sinh Điện toán đám mây & Dữ liệu",
     "tl1.org": "AWS FCAJ",
     "tl1.desc":
-      "Tiếp cận thực tế hạ tầng đám mây AWS, xây dựng pipeline xử lý dữ liệu đám mây và kiến trúc phân tán.",
+      "Phụ trách xây dựng module Apache Iceberg Serverless Lakehouse (Trino / Amazon Athena v3 / AWS CDK Step Functions) trong dự án nhóm 5 thành viên trên hạ tầng AWS.",
     "tl2.date": "10/2026 — 11/2026",
     "tl2.title": "Thực tập sinh Dữ liệu",
     "tl2.org": "QT-Data Việt Nam (QT-Data VN)",
@@ -206,7 +195,6 @@ window.PF_I18N = (function () {
     /* project discipline filters */
     "p.filter.all": "Tất cả",
     "p.filter.de": "Kỹ nghệ Dữ liệu",
-    "p.filter.da": "Phân tích Dữ liệu",
     "p.filter.cv": "Thị giác Máy tính",
 
     /* terminal test runner */
