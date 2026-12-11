@@ -1320,6 +1320,50 @@
   white-space: nowrap;
 }
 
+.cs-figures-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.cs-figure {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-figure-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+  transition: transform 0.22s ease;
+}
+
+.cs-figure a:hover .cs-figure-img {
+  transform: scale(1.015);
+}
+
+.cs-figure-cap {
+  padding: 0.55rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--muted);
+  border-top: 1px solid var(--hairline);
+}
+
+@media (max-width: 640px) {
+  .cs-figures-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Inline Résumé PDF Preview Modal ---------- */
 .resume-modal-dialog {
   max-width: 56rem;

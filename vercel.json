@@ -7,12 +7,12 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=300"
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     },
     {
-      "source": "/(.*)\\.(svg|png|pdf)",
+      "source": "/(.*)\\.(svg|png|jpg|jpeg|webp|pdf)",
       "headers": [
         {
           "key": "Cache-Control",

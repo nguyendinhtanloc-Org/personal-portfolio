@@ -31,7 +31,7 @@ window.PF_I18N = (function () {
       "Định hướng chuyên sâu vào Data Engineering (DE), Data Analytics (DA) và Computer Vision (CV); " +
       "hiện đang tìm kiếm cơ hội thực tập thực tế tại TP.HCM & Đồng Nai.",
     "hero.cta.primary": "Xem dự án",
-    "hero.cta.about": "Giới thiệu",
+    "hero.cta.resume": "Xem CV (PDF) <span aria-hidden=\"true\">↗</span>",
     "hero.figcap":
       "<span class=\"fig-label\">Kiến trúc</span> — pipeline tiêu biểu tôi thiết kế và kiểm thử: " +
       "source → stream → store, nhánh model nhận dữ liệu từ stream.",
@@ -79,9 +79,10 @@ window.PF_I18N = (function () {
     "projects.note":
       "Lakehouse tách rời Compute & Storage, phân tích hỗ trợ quyết định và Active Learning phân tầng theo Metadata.",
     "p.status.wip": "đang thực hiện",
+    "p.status.done": "hoàn thành",
     "p.techlabel": "công nghệ",
     "p.flowlabel": "Kiến trúc luồng dữ liệu",
-    "p.resultlabel": "Mục tiêu & kiểm định",
+    "p.resultlabel": "Kết quả & kiểm định",
     "p.casestudy": "Chi tiết kiến trúc",
     "p.repo": 'Mã nguồn <span aria-hidden="true">→</span>',
     "p1.name": "PropMatch Engine — Lakehouse hợp nhất & chấm điểm BĐS",
@@ -93,26 +94,24 @@ window.PF_I18N = (function () {
       "Không mất dữ liệu âm thầm (cách ly DLQ + Review Queue), 0% gộp nhầm thực thể ở tầng Gold và replay tái lập 100% từ tầng Raw",
     "p1.evlabel": "lakehouse · nhánh develop",
     "p1.evl2": "raw → silver GeoParquet → ER đa tầng & chấm điểm Z-score/IQR → gold",
-    "p2.name": "Dashboard hỗ trợ quyết định",
-    "p2.problem":
-      "Stack báo cáo trả lời đúng câu hỏi mà cấp quản lý thật sự hỏi — không phải câu " +
-      "dễ vẽ chart — trên một warehouse Medallion.",
-    "p2.impl":
-      "Model dbt gold feeding Metabase; prototype bằng Pandas (kỷ luật dtype/memory) " +
-      "trước khi đẩy phần nặng sang SQL và Spark.",
-    "p2.result":
-      "Một query thay N spreadsheet ad-hoc; refresh tầng gold là idempotent",
-    "p2.evlabel": "dbt · đang chờ dữ liệu thật",
-    "p2.evl2": "sẽ hiện: số model pass, kiểm tra idempotency",
+    "p4.name": "GHN Logistics Serverless Lakehouse (Apache Iceberg)",
+    "p4.problem":
+      "Webhook vận đơn GHN thời gian thực đến sai thứ tự và trùng lặp vượt cửa sổ dedup 5 phút của SQS — cần Lakehouse Medallion chuẩn ACID đảm bảo không đếm trùng và không rò rỉ PII sang bảng KPI.",
+    "p4.impl":
+      "Phụ trách toàn bộ <strong>Module 03 — Apache Iceberg Lakehouse</strong> (nhóm 5 thành viên AWS Workshop): Bronze → Staging → Silver (<code>order_events</code>, <code>orders</code> dùng <code>MERGE INTO</code> theo Two-Level State Machine) → Gold <code>delivery_kpis</code> trên Trino 435 / Athena v3, tự động hóa qua AWS CDK Step Functions (<code>OPTIMIZE BIN_PACK</code> &amp; <code>VACUUM</code>).",
+    "p4.result":
+      "MERGE idempotent 100% khi bắn lặp webhook (giữ đúng rows=1), 0 cột PII tại Gold <code>delivery_kpis</code> và thay thế Glue PySpark bằng Serverless SQL",
+    "p4.evlabel": "aws-workshop · module 03 lakehouse",
+    "p4.evl2": "Silver & Gold MERGE INTO pass · kiểm định OPTIMIZE BIN_PACK + expire_snapshots",
     "p3.name": "Active Learning phân tầng theo Metadata (BDD100K)",
     "p3.problem":
       "Chọn mẫu theo độ bất định truyền thống trong phát hiện vật thể xe tự hành bị sụp đổ độ đa dạng (Batch Diversity Collapse), làm suy giảm mAP ở các lát cắt hiếm (thời tiết xấu, ban đêm).",
     "p3.impl":
-      "Lọc khó Hybrid Top-K, phân bổ quota căn bậc hai tần suất và cân bằng biên 3 chiều IPF / Sinkhorn (weather, scene, timeofday) huấn luyện trên YOLOv8n.",
+      "Lọc khó Hybrid Top-K, phân bổ quota căn bậc hai (w_k ∝ √N_k) và cân bằng biên 3 chiều IPF / Sinkhorn có giới hạn sức chứa (L1 ≤ 4 trên weather, scene, timeofday) huấn luyện YOLOv8n trên Kaggle GPU T4.",
     "p3.result":
-      "+2.08% mAP<sub>50</sub> trên miền adverse_weather; Shannon entropy đạt 5.20 so với 3.84 bits (p = 0.00076, Cohen's d = 20.93)",
-    "p3.evlabel": "bdd100k · kiểm định 3 seeds",
-    "p3.evl2": "35/35 unit tests pass · adverse_weather mAP50: 0.3430 vs 0.3223 (+2.08%)",
+      "+2.08% mAP<sub>50</sub> trên miền adverse_weather ở cả 3 seeds; Shannon entropy đạt 5.20 so với 3.84 bits (p = 0.00076, Cohen's d = 20.93)",
+    "p3.evlabel": "bdd100k · 3 seeds · 35/35 tests",
+    "p3.evl2": "35/35 tests pass · adverse_weather mAP50: 0.3430 vs 0.3223 (+2.08%) · L1 ≤ 4",
     "projects.more.a": "Thêm dự án khác trên",
     "projects.more.b": "— gồm môn học và các project tooling.",
     "bento.pitch.k": "Tóm tắt 30s",
@@ -136,7 +135,7 @@ window.PF_I18N = (function () {
     "tl1.title": "Thực tập sinh Điện toán đám mây & Dữ liệu",
     "tl1.org": "AWS FCAJ",
     "tl1.desc":
-      "Tiếp cận thực tế hạ tầng đám mây AWS, xây dựng pipeline xử lý dữ liệu đám mây và kiến trúc phân tán.",
+      "Phụ trách xây dựng module Apache Iceberg Serverless Lakehouse (Trino / Amazon Athena v3 / AWS CDK Step Functions) trong dự án nhóm 5 thành viên trên hạ tầng AWS.",
     "tl2.date": "10/2026 — 11/2026",
     "tl2.title": "Thực tập sinh Dữ liệu",
     "tl2.org": "QT-Data Việt Nam (QT-Data VN)",
@@ -196,7 +195,6 @@ window.PF_I18N = (function () {
     /* project discipline filters */
     "p.filter.all": "Tất cả",
     "p.filter.de": "Kỹ nghệ Dữ liệu",
-    "p.filter.da": "Phân tích Dữ liệu",
     "p.filter.cv": "Thị giác Máy tính",
 
     /* terminal test runner */
