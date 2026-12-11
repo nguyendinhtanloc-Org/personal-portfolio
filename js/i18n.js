@@ -25,11 +25,11 @@ window.PF_I18N = (function () {
 
     /* hero */
     "hero.issue": "Hồ sơ Kỹ thuật Dữ liệu · 2026",
-    "hero.title": "Xây dựng <span class=\"hero-accent\">hệ thống dữ liệu tin cậy</span> tạo tác động thực tiễn.",
+    "hero.title": "Xây dựng <span class=\"hero-accent\">hệ thống dữ liệu kiểm chứng được</span> &amp; thị giác máy tính.",
     "hero.lede":
-      "Tôi là Tấn Lộc, sinh viên ngành Kỹ thuật Dữ liệu tại HCMUTE (dự kiến tốt nghiệp 2027). " +
-      "Định hướng chuyên sâu vào Data Engineering (DE), Data Analytics (DA) và Computer Vision (CV); " +
-      "hiện đang tìm kiếm cơ hội thực tập thực tế tại TP.HCM & Đồng Nai.",
+      "Tôi là Tấn Lộc, sinh viên Kỹ thuật Dữ liệu tại HCMUTE (khóa tốt nghiệp 2027). " +
+      "Tôi tập trung xây dựng Lakehouse Apache Iceberg trên AWS và pipeline thị giác máy tính phân tầng theo metadata — " +
+      "đang tìm cơ hội thực tập DE, DA hoặc CV tại TP.HCM & Đồng Nai.",
     "hero.cta.primary": "Xem dự án",
     "hero.cta.resume": "Xem CV (PDF) <span aria-hidden=\"true\">↗</span>",
     "hero.figcap":
@@ -38,7 +38,6 @@ window.PF_I18N = (function () {
     "hero.note.label": "Nguyên tắc thiết kế",
     "hero.note.text":
       "Mỗi tầng một nguồn sự thật — nếu một con số lệch, ta tìm được chỗ lệch.",
-    "hero.pulse.btn": "Bắn xung",
 
     /* about */
     "about.badge": "Giới thiệu · Bản thân",
@@ -55,7 +54,7 @@ window.PF_I18N = (function () {
     "about.portrait.cap": "Tấn Lộc · Kỹ thuật Dữ liệu",
     "bento.story.tag": "Câu chuyện & Phương pháp",
     "bento.quote":
-      "“Tập trung xây dựng nền tảng Kỹ nghệ dữ liệu vững chắc, năng lực phân tích thực tiễn và ứng dụng thị giác máy tính.”",
+      "“Ưu tiên pipeline đơn giản, chạy lặp an toàn (idempotent) và có kiểm thử tự động hơn là kiến trúc phức tạp nhưng khó tái lập.”",
     "bento.stats.tag": "Điểm nhấn & Nghiên cứu",
     "bento.stat.paper.title": "Công bố khoa học",
     "bento.stat.paper.desc": "Đồng tác giả bài báo JTE (2026)",
@@ -98,11 +97,11 @@ window.PF_I18N = (function () {
     "p4.problem":
       "Webhook vận đơn GHN thời gian thực đến sai thứ tự và trùng lặp vượt cửa sổ dedup 5 phút của SQS — cần Lakehouse Medallion chuẩn ACID đảm bảo không đếm trùng và không rò rỉ PII sang bảng KPI.",
     "p4.impl":
-      "Phụ trách toàn bộ <strong>Module 03 — Apache Iceberg Lakehouse</strong> (nhóm 5 thành viên AWS Workshop): Bronze → Staging → Silver (<code>order_events</code>, <code>orders</code> dùng <code>MERGE INTO</code> theo Two-Level State Machine) → Gold <code>delivery_kpis</code> trên Trino 435 / Athena v3, tự động hóa qua AWS CDK Step Functions (<code>OPTIMIZE BIN_PACK</code> &amp; <code>VACUUM</code>).",
+      "Phụ trách toàn bộ <strong>Module 03 — Apache Iceberg Lakehouse</strong> (nhóm 5 thành viên AWS Workshop): Bronze → Staging → Silver (<code>order_events</code>, <code>orders</code> + Star Schema dimensions) → 3 bảng Gold SLA (<code>delivery_kpis</code>, <code>shop_daily_kpis</code>, <code>route_kpis</code>) trên Trino 435 / Athena v3, tự động hóa qua AWS CDK Step Functions &amp; 60-day backfill.",
     "p4.result":
-      "MERGE idempotent 100% khi bắn lặp webhook (giữ đúng rows=1), 0 cột PII tại Gold <code>delivery_kpis</code> và thay thế Glue PySpark bằng Serverless SQL",
-    "p4.evlabel": "aws-workshop · module 03 lakehouse",
-    "p4.evl2": "Silver & Gold MERGE INTO pass · kiểm định OPTIMIZE BIN_PACK + expire_snapshots",
+      "MERGE idempotent 100% khi bắn lặp webhook (giữ đúng rows=1), 3 bảng Gold SLA không chứa PII với 60-day backfill và 20 unit/CDK tests pass",
+    "p4.evlabel": "aws-workshop · module 03 · 20 tests",
+    "p4.evl2": "20 passed · kiểm định Silver/Gold MERGE INTO + OPTIMIZE BIN_PACK + 60-day backfill",
     "p3.name": "Active Learning phân tầng theo Metadata (BDD100K)",
     "p3.problem":
       "Chọn mẫu theo độ bất định truyền thống trong phát hiện vật thể xe tự hành bị sụp đổ độ đa dạng (Batch Diversity Collapse), làm suy giảm mAP ở các lát cắt hiếm (thời tiết xấu, ban đêm).",
@@ -122,9 +121,9 @@ window.PF_I18N = (function () {
     "skills.title": "Cái tôi thực sự dùng",
     "skills.note": "Chỉ các công cụ tôi đã trực tiếp sử dụng trong đồ án và công việc thực tế.",
     "skills.cat.de": "Kỹ nghệ Dữ liệu & Ngôn ngữ",
-    "skills.cat.da": "Cơ sở dữ liệu & Phân tích",
+    "skills.cat.da": "Đám mây, Query Engine & Lưu trữ",
     "skills.cat.cv": "Thị giác Máy tính & AI",
-    "skills.cat.infra": "Công cụ & Môi trường",
+    "skills.cat.infra": "Kiểm thử & Hạ tầng",
     "skills.proof.default": "Bấm hoặc rê chuột vào bất kỳ công cụ nào ở trên để xem ngữ cảnh tôi sử dụng thực tế.",
 
     /* experience */

@@ -129,17 +129,17 @@
       }
     },
     p4: {
-      cat: "Data Engineering · AWS Serverless Iceberg",
+      cat: "Data Engineering · AWS Serverless Iceberg (Completed)",
       repo: "https://github.com/nguyendinhtanloc-Org/aws-workshop",
       en: {
         title: "GHN Logistics Serverless Lakehouse (Apache Iceberg)",
         summary:
-          "Owned Module 03 (Data Lakehouse Core & Apache Iceberg) in a 5-member AWS Workshop building a real-time Giao Hàng Nhanh (GHN) analytics platform. Transforms raw delivery webhooks from Bronze → Staging → Silver → Gold using pure serverless SQL MERGE INTO on Trino 435 (local) and Amazon Athena Engine v3 (AWS CDK).",
-        highlightsTitle: "Core Lakehouse Ownership & Guarantees",
+          "Owned Module 03 (Data Lakehouse Core & Apache Iceberg) in a 5-member AWS Workshop building a real-time Giao Hàng Nhanh (GHN) analytics platform. Upgraded to a Multi-Shop Star Schema with 3 zero-PII Gold SLA marts, 60-day backfill, and pure serverless SQL MERGE INTO on Trino 435 / Amazon Athena v3.",
+        highlightsTitle: "Core Lakehouse Ownership & Verification",
         highlights: [
-          "Medallion Apache Iceberg Tables: Authored DDL/DML for bronze_staging.normalized_orders, append-only silver order_events, Two-Level State Machine silver orders (is_terminal > delivery_attempt > phase_rank > updated_at), and zero-PII gold delivery_kpis.",
-          "Strict Idempotency Under Replay: Verified via verify_webhook_replay.py that duplicate webhooks bypassing SQS 5-minute dedup windows still produce exact rows=1 in Silver and Gold.",
-          "Automated IaC & Table Maintenance: Built AWS CDK AnalyticsStack (Glue Data Catalog, Athena v3 Workgroup, hourly LakehouseCurationStateMachine at :15, and daily 02:00 ICT LakehouseMaintenanceStateMachine running OPTIMIZE BIN_PACK & VACUUM)."
+          "Medallion Iceberg & Star Schema: Authored DDL/DML for bronze_staging.normalized_orders, append-only silver order_events, Two-Level State Machine silver orders, master data dimensions, and 3 zero-PII Gold SLA marts (delivery_kpis, shop_daily_kpis, route_kpis).",
+          "Strict Idempotency & 60-Day Backfill: Verified via verify_webhook_replay.py (rows=1 under duplicate webhooks beyond SQS 5-min dedup) plus 60-day multi-shop backfill and 20 automated tests (18 projection + 2 CDK stack).",
+          "Automated IaC & Maintenance: Built AWS CDK AnalyticsStack (Glue Data Catalog, Athena v3 Workgroup, hourly LakehouseCurationStateMachine at :15, and daily 02:00 ICT LakehouseMaintenanceStateMachine running OPTIMIZE BIN_PACK & VACUUM)."
         ],
         tableTitle: "Local Docker Mirror vs. AWS CDK Production Stack",
         headers: ["Component", "Local Dev (Docker)", "AWS Production (CDK AnalyticsStack)"],
@@ -147,25 +147,26 @@
           ["Object Storage", "MinIO (warehouse, ghn-analytics-bronze)", "Amazon S3 (CuratedBucket + AthenaResultsBucket)"],
           ["Table Catalog", "Iceberg REST Catalog (:8181)", "AWS Glue Data Catalog (ghn_analytics, bronze_staging)"],
           ["SQL Compute Engine", "Trino 435 (:8080, Athena v3 syntax parity)", "Amazon Athena Engine v3 Workgroup (ghn-analytics)"],
-          ["Orchestration", "run_lakehouse_local.py --gold --maintain", "2 AWS Step Functions + EventBridge (hourly :15 & 02:00 ICT)"]
+          ["Gold SLA Marts", "delivery_kpis · shop_daily_kpis · route_kpis", "Zero-PII Star Schema + QuickSight BI kit"],
+          ["Automated Tests", "pytest (18 projection + 2 CDK tests)", "20 / 20 passed · 60-day backfill verified"]
         ],
         adrTitle: "Architecture Trade-off (ADR 003 & 005) · Why Serverless Athena v3 + Iceberg over Glue PySpark / Redshift?",
         adrSummary:
           "For event-driven logistics analytics with moderate hourly volume, running Glue PySpark DPUs or provisioned Redshift clusters creates idle compute burn and slow JVM startup.",
         adrPoints: [
           "Pay-Per-Query Serverless SQL: Athena Engine v3 executes native Iceberg MERGE INTO, OPTIMIZE BIN_PACK, and VACUUM with zero cluster provisioning.",
-          "100% Local-Cloud Syntax Parity: Trino 435 shares the same SQL engine foundation as Athena v3, allowing full offline unit & integration testing (test_lakehouse_projection.py, test_analytics_stack.py) at $0 cost."
+          "100% Local-Cloud Syntax Parity: Trino 435 shares the same SQL engine foundation as Athena v3, allowing full offline unit & integration testing at $0 cost."
         ]
       },
       vi: {
         title: "GHN Logistics Serverless Lakehouse (Apache Iceberg)",
         summary:
-          "Phụ trách Module 03 (Data Lakehouse Core & Apache Iceberg) trong dự án nhóm 5 thành viên AWS Workshop xây dựng nền tảng phân tích vận đơn Giao Hàng Nhanh (GHN). Chuyển hóa dữ liệu từ Bronze → Staging → Silver → Gold hoàn toàn bằng Serverless SQL MERGE INTO trên Trino 435 (local) và Amazon Athena Engine v3 (AWS CDK).",
-        highlightsTitle: "Phạm vi Phụ trách & Cam kết Kiến trúc Lakehouse",
+          "Phụ trách Module 03 (Data Lakehouse Core & Apache Iceberg) trong dự án nhóm 5 thành viên AWS Workshop xây dựng nền tảng phân tích vận đơn Giao Hàng Nhanh (GHN). Đã hoàn thiện nâng cấp Multi-Shop Star Schema với 3 bảng Gold SLA (0 PII), 60-day backfill và Serverless SQL MERGE INTO trên Trino 435 / Amazon Athena v3.",
+        highlightsTitle: "Phạm vi Phụ trách & Kết quả Kiểm định",
         highlights: [
-          "Thiết kế Bảng Medallion Apache Iceberg: Xây dựng toàn bộ DDL/DML cho bronze_staging.normalized_orders, bảng lịch sử bất biến order_events, bảng trạng thái orders áp dụng Two-Level State Machine (is_terminal > delivery_attempt > phase_rank > updated_at) và bảng Gold delivery_kpis (0 cột PII).",
-          "Đảm bảo Idempotency khi Replay Webhook: Kiểm chứng qua verify_webhook_replay.py rằng dù bắn lặp webhook vượt cửa sổ dedup 5 phút của SQS, tầng Silver và Gold vẫn giữ chính xác rows=1.",
-          "Tự động hóa Hạ tầng IaC & Bảo trì: Xây dựng AWS CDK AnalyticsStack gồm Glue Data Catalog, Athena v3 Workgroup, 2 Step Functions (Curation chạy mỗi giờ lúc :15 và Maintenance chạy OPTIMIZE BIN_PACK & VACUUM lúc 02:00 ICT)."
+          "Medallion Iceberg & Star Schema: Xây dựng DDL/DML cho bronze_staging, bảng lịch sử bất biến order_events, bảng trạng thái orders (Two-Level State Machine), bảng chiều master data và 3 bảng Gold SLA không chứa PII (delivery_kpis, shop_daily_kpis, route_kpis).",
+          "Idempotency & 60-Day Backfill: Kiểm chứng qua verify_webhook_replay.py (giữ đúng rows=1 dù bắn lặp webhook vượt cửa sổ dedup 5 phút của SQS), chạy nạp bù 60 ngày đa cửa hàng và pass 20 unit/CDK tests (18 projection + 2 CDK stack).",
+          "Tự động hóa Hạ tầng IaC & Bảo trì: Xây dựng AWS CDK AnalyticsStack gồm Glue Data Catalog, Athena v3 Workgroup và 2 Step Functions (Curation mỗi giờ lúc :15 và Maintenance chạy OPTIMIZE BIN_PACK & VACUUM lúc 02:00 ICT)."
         ],
         tableTitle: "Đối chiếu Môi trường Local (Docker) & AWS CDK",
         headers: ["Thành phần", "Môi trường Local (Docker)", "Hạ tầng AWS (CDK AnalyticsStack)"],
@@ -173,14 +174,15 @@
           ["Lưu trữ Object", "MinIO (warehouse, ghn-analytics-bronze)", "Amazon S3 (CuratedBucket + AthenaResultsBucket)"],
           ["Metadata Catalog", "Iceberg REST Catalog (:8181)", "AWS Glue Data Catalog (ghn_analytics, bronze_staging)"],
           ["SQL Compute Engine", "Trino 435 (:8080, khớp cú pháp Athena v3)", "Amazon Athena Engine v3 Workgroup (ghn-analytics)"],
-          ["Điều phối & Bảo trì", "run_lakehouse_local.py --gold --maintain", "2 AWS Step Functions + EventBridge (mỗi giờ :15 & 02:00 ICT)"]
+          ["Tầng Gold SLA Marts", "delivery_kpis · shop_daily_kpis · route_kpis", "Star Schema 0 PII + bộ truy vấn QuickSight BI"],
+          ["Kiểm thử tự động", "pytest (18 projection + 2 CDK tests)", "20 / 20 passed · kiểm chứng 60-day backfill"]
         ],
         adrTitle: "Quyết định Kiến trúc (ADR 003 & 005) · Vì sao chọn Serverless Athena v3 + Iceberg thay vì Glue PySpark / Redshift?",
         adrSummary:
           "Với lưu lượng vận đơn cập nhật theo giờ, việc duy trì cụm AWS Glue PySpark hoặc Redshift tốn chi phí chờ (idle cost) và thời gian khởi động JVM lâu.",
         adrPoints: [
           "Serverless SQL trả tiền theo lượng quét: Athena Engine v3 thực thi trực tiếp Iceberg MERGE INTO, OPTIMIZE BIN_PACK và VACUUM mà không cần cấp phát cluster.",
-          "Đồng nhất 100% giữa Local và Cloud: Trino 435 cùng nền tảng SQL với Athena v3, cho phép kiểm thử đầy đủ offline (test_lakehouse_projection.py, test_analytics_stack.py) với chi phí $0."
+          "Đồng nhất 100% giữa Local và Cloud: Trino 435 cùng nền tảng SQL với Athena v3, cho phép kiểm thử đầy đủ offline với chi phí $0."
         ]
       }
     },
@@ -679,13 +681,13 @@
         "• Định hướng: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) (TP.HCM / Đồng Nai)\n" +
         "• Kinh nghiệm: Thực tập sinh Cloud & Data @ AWS FCAJ (10–12/2026) | Thực tập sinh Dữ liệu @ QT-Data VN (10–11/2026)\n" +
         "• Công bố khoa học: Đồng tác giả bài báo Tạp chí JTE (DOI: 10.54644/jte.2026.2148)\n" +
-        "• Dự án tiêu biểu: PropMatch Engine Lakehouse (MinIO + Polars + DuckDB Spatial + dbt) & Metadata-Stratified Active Learning (BDD100K + YOLOv8)\n" +
+        "• Dự án hoàn thành: GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20 tests) & BDD100K Stratified Active Learning (+2.08% mAP50, 35/35 tests)\n" +
         "• Liên hệ: ndtl05062005@gmail.com | +84 966 150 875 | https://github.com/nguyendinhtanloc"
-      : "Nguyễn Đình Tấn Lộc — B.Eng. in Data Engineering at HCMUTE (Expected Graduation: 2027)\n" +
+      : "Nguyen Dinh Tan Loc — B.Eng. in Data Engineering at HCMUTE (Expected Graduation: 2027)\n" +
         "• Focus: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) Internships (HCM / Dong Nai)\n" +
         "• Experience: Cloud & Data Intern @ AWS FCAJ (10–12/2026) | Data Intern @ QT-Data VN (10–11/2026)\n" +
         "• Publication: Co-author in Journal of Technical Education Science (DOI: 10.54644/jte.2026.2148)\n" +
-        "• Key Projects: PropMatch Engine Lakehouse (MinIO + Polars + DuckDB Spatial + dbt) & Metadata-Stratified Active Learning (BDD100K + YOLOv8)\n" +
+        "• Shipped Projects: GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20 tests) & BDD100K Stratified Active Learning (+2.08% mAP50, 35/35 tests)\n" +
         "• Contact: ndtl05062005@gmail.com | +84 966 150 875 | https://github.com/nguyendinhtanloc";
 
     function notify() {
@@ -792,42 +794,42 @@
   var NODE_SPECS = {
     source: {
       en: {
-        label: "Layer 01 · Source & Ingest",
-        text: "Multi-source web crawlers with rate-limiting + Synthetic Seed Generator & BDD100K raw pool indexing."
+        label: "Layer 01 · Source (Raw Immutable)",
+        text: "GHN delivery webhooks (S3/MinIO Bronze JSON + SHA-256) and BDD100K unlabeled image pool indexed by metadata."
       },
       vi: {
-        label: "Tầng 01 · Thu thập (Source & Ingest)",
-        text: "Crawler đa nguồn có kiểm soát rate-limit + bộ sinh Synthetic Seed & lập chỉ mục tập ảnh gốc BDD100K."
+        label: "Tầng 01 · Nguồn dữ liệu (Raw bất biến)",
+        text: "Webhook vận đơn GHN (S3/MinIO Bronze JSON kèm SHA-256) và tập ảnh chưa gán nhãn BDD100K lập chỉ mục theo metadata."
       }
     },
     stream: {
       en: {
-        label: "Layer 02 · Validation & Transform",
-        text: "Polars & Pydantic schema contracts, SHA-256 fingerprinting, and Dead-Letter Queue (DLQ) quarantine for zero silent loss."
+        label: "Layer 02 · Staging & Validation",
+        text: "Bronze-to-Staging normalization (Decimal types, delivery_attempt, phase_rank) and Hybrid Top-K uncertainty filtering."
       },
       vi: {
-        label: "Tầng 02 · Kiểm định & Chuẩn hoá",
-        text: "Kiểm định schema bằng Polars & Pydantic, băm SHA-256 và cách ly bản ghi lỗi vào Dead-Letter Queue (DLQ)."
+        label: "Tầng 02 · Chuẩn hóa & Kiểm định",
+        text: "Chiếu dữ liệu Bronze sang Staging (ép kiểu Decimal, tính delivery_attempt, phase_rank) và lọc khó Hybrid Top-K."
       }
     },
     store: {
       en: {
         label: "Layer 03 · Lakehouse Storage",
-        text: "MinIO S3 Medallion (Raw → Silver → Gold) in OGC GeoParquet, queried in-process via DuckDB Spatial & dbt-duckdb."
+        text: "Apache Iceberg Silver/Gold Star Schema on Trino 435 & Amazon Athena v3 (idempotent MERGE INTO, OPTIMIZE BIN_PACK, 0 PII)."
       },
       vi: {
         label: "Tầng 03 · Lưu trữ Lakehouse",
-        text: "MinIO S3 phân tầng Medallion (Raw → Silver → Gold) định dạng OGC GeoParquet, truy vấn qua DuckDB Spatial & dbt-duckdb."
+        text: "Apache Iceberg Silver/Gold chuẩn Star Schema trên Trino 435 & Amazon Athena v3 (MERGE INTO idempotent, OPTIMIZE BIN_PACK, 0 PII)."
       }
     },
     model: {
       en: {
-        label: "Layer 04 · Model & Entity Resolution",
-        text: "NetworkX graph Entity Resolution, Z-score/IQR risk scoring, and YOLOv8 Active Learning with 3D IPF/Sinkhorn."
+        label: "Layer 04 · Analytics & CV Models",
+        text: "3 zero-PII Gold SLA KPI marts (delivery, shop, route) and YOLOv8n Active Learning with Capacity-Constrained 3D IPF (L1 ≤ 4)."
       },
       vi: {
-        label: "Tầng 04 · Mô hình & Hợp nhất Thực thể",
-        text: "Entity Resolution bằng đồ thị NetworkX, chấm điểm rủi ro Z-score/IQR và YOLOv8 Active Learning với IPF/Sinkhorn 3 chiều."
+        label: "Tầng 04 · Phân tích & Mô hình CV",
+        text: "3 bảng Gold SLA KPIs (giao hàng, cửa hàng, tuyến đường) và YOLOv8n Active Learning với 3D IPF có giới hạn sức chứa (L1 ≤ 4)."
       }
     }
   };
@@ -870,246 +872,97 @@
     var key = g.getAttribute("data-node");
     g.addEventListener("click", function () {
       selectHeroNode(key);
-      triggerHeroPulse();
     });
     g.addEventListener("mouseenter", function () {
       selectHeroNode(key);
     });
   });
 
-  var pulseBtn = document.getElementById("btn-hero-pulse");
-  var pulseCountEl = document.getElementById("hero-pulse-count");
-  var sigA = document.querySelector(".hero-motif .signal-a");
-  var sigB = document.querySelector(".hero-motif .signal-b");
-  var sigC = document.querySelector(".hero-motif .signal-c");
-  var pipeLines = document.querySelectorAll(".hero-motif .pipe-line");
-  var pulseCounter = 1;
-  var pulseTimers = [];
-
-  function clearPulseTimers() {
-    while (pulseTimers.length) {
-      clearTimeout(pulseTimers.pop());
-    }
-  }
-
-  function setNodesHighlight(keys) {
-    pipeGroups.forEach(function (g) {
-      var k = g.getAttribute("data-node");
-      var isMatch = keys.indexOf(k) !== -1;
-      g.classList.toggle("is-selected", isMatch);
-      var rect = g.querySelector(".pipe-node");
-      if (rect) rect.classList.toggle("pipe-node-acc", isMatch);
-    });
-    layerBtns.forEach(function (btn) {
-      var k = btn.getAttribute("data-node");
-      var isMatch = keys.indexOf(k) !== -1;
-      btn.classList.toggle("is-active", isMatch);
-      btn.setAttribute("aria-selected", String(isMatch));
-    });
-  }
-
-  function animateSvgSignal(el, keyframes, duration) {
-    if (!el) return;
-    el.style.animation = "none";
-    el.style.opacity = "1";
-    if (typeof el.animate === "function") {
-      var anim = el.animate(keyframes, {
-        duration: duration,
-        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-        fill: "forwards"
-      });
-      anim.onfinish = function () {
-        el.style.opacity = "0";
-      };
-    }
-  }
-
-  function triggerHeroPulse() {
-    clearPulseTimers();
-    pulseCounter++;
-    var formattedCount = pulseCounter < 10 ? "0" + pulseCounter : String(pulseCounter);
-    if (pulseCountEl) {
-      pulseCountEl.textContent = formattedCount;
-    }
-
-    var lang = getLang();
-
-    // Reset signal opacities
-    [sigA, sigB, sigC].forEach(function (s) {
-      if (s) {
-        s.style.animation = "none";
-        s.style.opacity = "0";
-      }
-    });
-    pipeLines.forEach(function (l) {
-      l.classList.remove("is-active-line");
-    });
-
-    // Step 1 (0ms): Highlight SOURCE and launch signal-a (source -> stream)
-    setNodesHighlight(["source"]);
-    if (pipeLines[0]) pipeLines[0].classList.add("is-active-line");
-    if (heroNoteLabel && heroNoteText) {
-      heroNoteLabel.textContent =
-        lang === "vi"
-          ? "Event #" + formattedCount + " · [1/3] Thu thập tại Source"
-          : "Event #" + formattedCount + " · [1/3] Ingested at Source";
-      heroNoteText.textContent =
-        lang === "vi"
-          ? "Đang gán nhãn UUID4 & mã băm SHA-256 trước khi đẩy vào luồng Stream..."
-          : "Assigning UUID4 & SHA-256 fingerprint before pushing to Stream...";
-    }
-    animateSvgSignal(
-      sigA,
-      [
-        { opacity: 0, transform: "translateX(0px)" },
-        { opacity: 1, transform: "translateX(12px)", offset: 0.15 },
-        { opacity: 1, transform: "translateX(88px)", offset: 0.85 },
-        { opacity: 0, transform: "translateX(100px)" }
-      ],
-      480
-    );
-
-    // Step 2 (460ms): Arrive at STREAM, validate contract, split into B (store) & C (model)
-    pulseTimers.push(
-      setTimeout(function () {
-        if (pipeLines[0]) pipeLines[0].classList.remove("is-active-line");
-        if (pipeLines[1]) pipeLines[1].classList.add("is-active-line");
-        if (pipeLines[2]) pipeLines[2].classList.add("is-active-line");
-        setNodesHighlight(["stream"]);
-        if (heroNoteLabel && heroNoteText) {
-          heroNoteLabel.textContent =
-            lang === "vi"
-              ? "Event #" + formattedCount + " · [2/3] Kiểm định & Tách nhánh tại Stream"
-              : "Event #" + formattedCount + " · [2/3] Validated & Split at Stream";
-          heroNoteText.textContent =
-            lang === "vi"
-              ? "Hợp đồng Polars/Pydantic hợp lệ (0 lỗi DLQ) — nhân bản song song sang Store và Model..."
-              : "Polars/Pydantic contract valid (0 DLQ) — fan-out to Store and Model...";
-        }
-
-        animateSvgSignal(
-          sigB,
-          [
-            { opacity: 0, transform: "translateX(0px)" },
-            { opacity: 1, transform: "translateX(12px)", offset: 0.15 },
-            { opacity: 1, transform: "translateX(88px)", offset: 0.85 },
-            { opacity: 0, transform: "translateX(100px)" }
-          ],
-          500
-        );
-        animateSvgSignal(
-          sigC,
-          [
-            { opacity: 0, transform: "translateY(0px)" },
-            { opacity: 1, transform: "translateY(12px)", offset: 0.15 },
-            { opacity: 1, transform: "translateY(82px)", offset: 0.85 },
-            { opacity: 0, transform: "translateY(96px)" }
-          ],
-          500
-        );
-      }, 460)
-    );
-
-    // Step 3 (960ms): Arrive at STORE + MODEL simultaneously
-    pulseTimers.push(
-      setTimeout(function () {
-        pipeLines.forEach(function (l) {
-          l.classList.remove("is-active-line");
-        });
-        setNodesHighlight(["store", "model"]);
-        if (heroNoteLabel && heroNoteText) {
-          heroNoteLabel.textContent =
-            lang === "vi"
-              ? "✓ Event #" + formattedCount + " · [3/3] Hoàn tất tại Store & Model (0% thất thoát)"
-              : "✓ Event #" + formattedCount + " · [3/3] Committed to Store & Model (0% loss)";
-          heroNoteText.textContent =
-            lang === "vi"
-              ? "Đã ghi Silver/Gold GeoParquet trên MinIO và kích hoạt nhánh Model (Entity Resolution & YOLOv8)."
-              : "Persisted to MinIO Silver/Gold GeoParquet and triggered Model branch (Entity Resolution & YOLOv8).";
-        }
-      }, 960)
-    );
-  }
-
-  if (pulseBtn) {
-    pulseBtn.addEventListener("click", function () {
-      triggerHeroPulse();
-    });
-  }
-
   /* ---------- 5. Interactive Skill-to-Proof Inspector ---------- */
   var SKILL_PROOFS = {
     "Python": {
-      en: "Core language across PropMatch Engine (Polars/DuckDB ETL), BDD100K Active Learning (PyTorch/IPF), and JTE 2026 research.",
-      vi: "Ngôn ngữ chính trong PropMatch Engine (Polars/DuckDB ETL), BDD100K Active Learning (PyTorch/IPF) và nghiên cứu JTE 2026."
+      en: "Primary language across GHN Lakehouse scripts/CDK, BDD100K Active Learning (PyTorch/IPF), PropMatch ETL, and JTE 2026 research.",
+      vi: "Ngôn ngữ chính trong bộ script/CDK của GHN Lakehouse, BDD100K Active Learning (PyTorch/IPF), PropMatch ETL và bài báo JTE 2026."
     },
     "SQL": {
-      en: "Used daily for DuckDB Spatial analytical queries, dbt-duckdb Gold models, and PostgreSQL data reconciliation.",
-      vi: "Sử dụng hằng ngày cho truy vấn phân tích DuckDB Spatial, mô hình Gold dbt-duckdb và đối soát dữ liệu PostgreSQL."
+      en: "Authored Apache Iceberg DDL, idempotent MERGE INTO Silver/Gold SLA marts (Trino/Athena v3), and DuckDB Spatial queries.",
+      vi: "Viết toàn bộ Iceberg DDL, câu lệnh MERGE INTO idempotent cho Silver/Gold SLA marts (Trino/Athena v3) và truy vấn DuckDB Spatial."
     },
     "Bash": {
-      en: "Automated experiment runners (run_baseline.sh, run_stratify.sh) and Docker ETL orchestration scripts.",
-      vi: "Viết script tự động hoá thực nghiệm (run_baseline.sh, run_stratify.sh) và điều phối container ETL."
+      en: "Reproducible experiment runners (run_baseline.sh, run_stratify.sh) and Docker local stack automation.",
+      vi: "Script chạy thực nghiệm tái lập (run_baseline.sh, run_stratify.sh) và tự động hóa khởi chạy Docker local."
+    },
+    "Apache Iceberg": {
+      en: "Core table format in GHN Serverless Lakehouse (Module 03): ACID MERGE INTO, schema evolution, OPTIMIZE BIN_PACK, and VACUUM.",
+      vi: "Định dạng bảng cốt lõi của GHN Serverless Lakehouse (Module 03): ACID MERGE INTO, nâng cấp schema, OPTIMIZE BIN_PACK và VACUUM."
     },
     "Apache Spark": {
-      en: "Trained & certified via Samsung Innovation Campus (SIC) Big Data program for distributed data processing.",
-      vi: "Đào tạo chuyên sâu và cấp chứng chỉ tại chương trình Big Data — Samsung Innovation Campus (SIC)."
+      en: "Trained and certified in distributed data processing through the Samsung Innovation Campus (SIC) Big Data program.",
+      vi: "Đào tạo chuyên sâu và cấp chứng chỉ xử lý dữ liệu phân tán tại chương trình Big Data — Samsung Innovation Campus (SIC)."
     },
-    "Apache Kafka": {
-      en: "Event-streaming architecture patterns, consumer offset management, and at-least-once delivery pipelines.",
-      vi: "Thiết kế luồng sự kiện streaming, quản lý offset và đảm bảo chuyển phát at-least-once cho pipeline dữ liệu."
-    },
-    "Apache Airflow": {
-      en: "DAG scheduling, idempotent task retries, and automated batch pipeline orchestration.",
-      vi: "Lập lịch DAG, xử lý retry chuẩn idempotent và điều phối pipeline dữ liệu tự động."
+    "Polars": {
+      en: "In-process vectorized normalization (Raw JSON/HTML → Silver OGC GeoParquet) in PropMatch Engine.",
+      vi: "Chuẩn hóa dữ liệu tốc độ cao dạng cột in-process (Raw JSON/HTML → Silver OGC GeoParquet) trong PropMatch Engine."
     },
     "dbt Core": {
-      en: "Powers PropMatch Engine transformation layers (staging → intermediate → marts → audit) via dbt-duckdb.",
-      vi: "Xây dựng các tầng biến đổi dữ liệu của PropMatch Engine (staging → intermediate → marts → audit) qua dbt-duckdb."
+      en: "Builds staging → intermediate → gold marts and data quality tests in PropMatch Engine via dbt-duckdb.",
+      vi: "Xây dựng các tầng biến đổi staging → intermediate → gold và kiểm thử dữ liệu trong PropMatch Engine qua dbt-duckdb."
+    },
+    "Amazon Athena": {
+      en: "Serverless Engine v3 query layer in GHN AWS CDK AnalyticsStack replacing Glue PySpark for Iceberg curation and Gold SLA marts.",
+      vi: "Tầng truy vấn Serverless Engine v3 trong AWS CDK AnalyticsStack của dự án GHN, thay thế Glue PySpark cho Iceberg MERGE & Gold SLA."
+    },
+    "Trino": {
+      en: "Trino 435 local Docker mirror matching Athena v3 SQL syntax for offline Iceberg MERGE, 60-day backfill, and integration tests.",
+      vi: "Trino 435 trên Docker local khớp cú pháp SQL với Athena v3, dùng để chạy Iceberg MERGE, 60-day backfill và test offline ($0)."
+    },
+    "AWS CDK": {
+      en: "Authored AnalyticsStack (Python): Glue Data Catalog, Athena v3 Workgroup, and 2 Step Functions + EventBridge schedules.",
+      vi: "Xây dựng AnalyticsStack (Python): Glue Data Catalog, Athena v3 Workgroup và 2 Step Functions + lịch EventBridge tự động."
+    },
+    "S3 / MinIO": {
+      en: "Decoupled S3-compatible object storage for Bronze/Silver/Gold Iceberg warehouse (GHN) and immutable Raw/DLQ buckets (PropMatch).",
+      vi: "Lưu trữ Object chuẩn S3 tách rời compute cho kho Iceberg Bronze/Silver/Gold (GHN) và tầng Raw/DLQ bất biến (PropMatch)."
+    },
+    "DuckDB": {
+      en: "In-process analytical & DuckDB Spatial queries powering PropMatch Engine Gold marts and spatial price risk scoring.",
+      vi: "Truy vấn phân tích và không gian địa lý DuckDB Spatial cho tầng Gold và chấm điểm rủi ro giá trong PropMatch Engine."
     },
     "PostgreSQL": {
-      en: "Primary relational warehouse for structured analytics, indexing, and ACID transactional storage.",
-      vi: "Hệ quản trị CSDL quan hệ chính cho kho dữ liệu phân tích, tối ưu chỉ mục và lưu trữ chuẩn ACID."
-    },
-    "BigQuery": {
-      en: "Cloud columnar data warehousing, partitioned analytical queries, and BI dataset modeling.",
-      vi: "Kho dữ liệu đám mây dạng cột, tối ưu truy vấn phân vùng và mô hình hoá dữ liệu phục vụ BI."
-    },
-    "Power BI": {
-      en: "Interactive executive dashboards, DAX measures, and business KPI visualization during QT-Data VN internship.",
-      vi: "Xây dựng dashboard trực quan, viết hàm DAX và báo cáo chỉ số KPI trong kỳ thực tập tại QT-Data VN."
-    },
-    "Metabase": {
-      en: "Self-hosted BI exploration and decision-support reporting on top of Gold Medallion tables.",
-      vi: "Trực quan hoá dữ liệu tự host và xây dựng báo cáo hỗ trợ quyết định trên tầng dữ liệu Gold."
+      en: "Relational database modeling, SQL indexing, and analytical queries across coursework and enterprise data tasks.",
+      vi: "Thiết kế CSDL quan hệ, tối ưu chỉ mục và truy vấn phân tích SQL trong đồ án và thực tập doanh nghiệp."
     },
     "Pandas": {
-      en: "Rapid data profiling, statistical t-test analysis (Cohen's d, entropy), and ground-truth labeling notebooks.",
-      vi: "Khám phá dữ liệu, phân tích kiểm định thống kê (Paired t-test, Cohen's d) và gán nhãn thực nghiệm."
+      en: "Statistical analysis (Paired t-test, Cohen's d, Shannon entropy) and ablation CSV aggregation in BDD100K Active Learning.",
+      vi: "Phân tích kiểm định thống kê (Paired t-test, Cohen's d, Shannon entropy) và tổng hợp bảng ablation trong BDD100K."
     },
     "PyTorch": {
-      en: "Deep learning backbone for BDD100K active learning loop and JTE 2026 Vietnamese folk-tale visualization research.",
-      vi: "Nền tảng huấn luyện mô hình trong vòng lặp Active Learning BDD100K và bài báo nghiên cứu JTE 2026."
+      en: "Deep learning runtime for BDD100K active learning experiments (Kaggle T4) and JTE 2026 folk-tale visualization research.",
+      vi: "Nền tảng huấn luyện cho thực nghiệm BDD100K Active Learning (Kaggle T4) và bài báo nghiên cứu JTE 2026."
+    },
+    "YOLOv8": {
+      en: "YOLOv8n trained across 18 runs (3 seeds) on BDD100K, delivering +2.08% mAP50 on adverse_weather with 3D IPF stratification.",
+      vi: "Huấn luyện YOLOv8n qua 18 runs (3 seeds) trên BDD100K, tăng +2.08% mAP50 miền adverse_weather nhờ phân tầng 3D IPF."
     },
     "OpenCV": {
-      en: "Image preprocessing, bounding-box augmentation, and visual frame inspection for computer vision datasets.",
-      vi: "Tiền xử lý ảnh, biến đổi bounding-box và kiểm tra trực quan tập dữ liệu thị giác máy tính."
-    },
-    "YOLO": {
-      en: "YOLOv8n object detector trained across 18 runs (3 seeds) on BDD100K, achieving +2.08% mAP50 on adverse_weather.",
-      vi: "Mô hình phát hiện vật thể YOLOv8n huấn luyện qua 18 runs (3 seeds) trên BDD100K, đạt +2.08% mAP50 miền thời tiết xấu."
+      en: "Image preprocessing, bounding-box inspection, and dataset verification for computer vision pipelines.",
+      vi: "Tiền xử lý ảnh, kiểm tra bounding-box và đối chiếu tập dữ liệu trong các pipeline thị giác máy tính."
     },
     "Docker": {
-      en: "Containerizes the entire $0 PropMatch Lakehouse (MinIO, Polars/DuckDB ETL) and reproducible CV training environments.",
-      vi: "Đóng gói toàn bộ hạ tầng $0 của PropMatch Lakehouse (MinIO, ETL) và môi trường thực nghiệm CV tái lập 100%."
+      en: "Containerizes full local stacks: LocalStack + MinIO + Iceberg REST + Trino 435 (GHN) and reproducible CV/ETL environments.",
+      vi: "Đóng gói toàn bộ hạ tầng local: LocalStack + MinIO + Iceberg REST + Trino 435 (GHN) và môi trường thực nghiệm tái lập."
+    },
+    "pytest": {
+      en: "Automated verification across both shipped projects: 35/35 tests in BDD100K Active Learning and 20/20 Lakehouse/CDK tests in GHN.",
+      vi: "Kiểm thử tự động trên cả 2 dự án hoàn thành: 35/35 tests ở BDD100K Active Learning và 20/20 Lakehouse/CDK tests ở GHN."
     },
     "Git": {
-      en: "Branch-disciplined workflow (main/develop), conventional commits, and automated pytest CI verification.",
-      vi: "Quản lý mã nguồn theo nhánh (main/develop), chuẩn Conventional Commits và kiểm thử tự động pytest."
+      en: "Feature-branch & PR workflow (feature/lakehouse, feature/multi-shop-star-schema), code review, and CI lint/test checks.",
+      vi: "Quy trình làm việc theo nhánh tính năng & Pull Request (feature/lakehouse, multi-shop-star-schema) cùng kiểm thử tự động."
     },
     "Linux": {
-      en: "Daily development environment for shell scripting, container networking, and headless GPU training.",
-      vi: "Môi trường phát triển hằng ngày để vận hành container, viết bash script và huấn luyện mô hình trên GPU."
+      en: "Daily development environment for Docker networking, bash experiment runners, and Kaggle/GPU workflows.",
+      vi: "Môi trường phát triển hằng ngày để vận hành Docker, viết script tự động hóa và chạy huấn luyện trên GPU."
     }
   };
 
