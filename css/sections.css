@@ -10,66 +10,6 @@
     - Section Responsive Media Queries
    ============================================================ */
 
-/* ---------- Hero Pipeline Signal (One Pulse on Load + Interactive Replay) ---------- */
-.signal {
-  fill: var(--accent);
-  stroke: var(--paper);
-  stroke-width: 1.5px;
-  filter: drop-shadow(0 0 6px var(--accent));
-  pointer-events: none;
-  opacity: 0;
-}
-
-.pipe-line.is-active-line {
-  stroke: var(--accent);
-  stroke-width: 2.2;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .signal-a {
-    animation: signal-a 1.1s ease-out 0.4s forwards;
-    opacity: 0;
-  }
-
-  .signal-b,
-  .signal-c {
-    opacity: 0;
-  }
-
-  .signal-b { animation: signal-split-b 1.1s ease-in 1.5s forwards; }
-  .signal-c { animation: signal-split-c 1.1s ease-in 1.5s forwards; }
-
-  @keyframes signal-a {
-    0% { opacity: 0; }
-    8% { opacity: 1; }
-    92% { opacity: 1; }
-    100% {
-      opacity: 0;
-      transform: translateX(116px);
-    }
-  }
-
-  @keyframes signal-split-b {
-    0% { opacity: 0; }
-    8% { opacity: 1; }
-    92% { opacity: 1; }
-    100% {
-      opacity: 0;
-      transform: translateX(116px);
-    }
-  }
-
-  @keyframes signal-split-c {
-    0% { opacity: 0; }
-    8% { opacity: 1; }
-    92% { opacity: 1; }
-    100% {
-      opacity: 0;
-      transform: translateY(72px);
-    }
-  }
-}
-
 /* ---------- Hero Section ---------- */
 .hero {
   position: relative;
@@ -286,45 +226,6 @@
   border-color: var(--accent);
   background: var(--accent-soft);
   font-weight: 600;
-}
-
-.hero-pulse-btn {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--accent);
-  border-radius: 3px;
-  padding: 0.16rem 0.48rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-}
-
-.hero-pulse-btn:hover {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.hero-pulse-btn:active {
-  transform: scale(0.96);
-}
-
-.hero-pulse-count {
-  font-size: 0.6rem;
-  padding: 0.04rem 0.28rem;
-  border-radius: 2px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.hero-pulse-btn:hover .hero-pulse-count {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
 }
 
 [data-theme="dark"] .hero-note {
