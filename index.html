@@ -11,7 +11,8 @@
   <meta property="og:description"
     content="Data Engineering portfolio of Nguyen Dinh Tan Loc (HCMUTE 2027): data pipelines, analytics, and computer vision.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/og-image.png">
+  <meta property="og:url" content="https://nguyendinhtanloc.vercel.app/">
+  <meta property="og:image" content="https://nguyendinhtanloc.vercel.app/assets/images/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +20,8 @@
   <meta name="twitter:title" content="Tan Loc — Data Engineering · Analytics · Computer Vision">
   <meta name="twitter:description"
     content="Data Engineering portfolio of Nguyen Dinh Tan Loc (HCMUTE 2027): data pipelines, analytics, and computer vision.">
-  <meta name="twitter:image" content="assets/images/og-image.png">
+  <meta name="twitter:image" content="https://nguyendinhtanloc.vercel.app/assets/images/og-image.png">
+  <link rel="canonical" href="https://nguyendinhtanloc.vercel.app/">
   <meta name="theme-color" content="#faf8f5">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -56,7 +58,6 @@
     ]
   }
   </script>
-  <!-- canonical + real OG URL: add once deployed at the final domain -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -69,7 +70,7 @@
   </noscript>
   <link rel="stylesheet" href="css/variables.css?v=21">
   <link rel="stylesheet" href="css/base.css?v=21">
-  <link rel="stylesheet" href="css/components.css?v=21">
+  <link rel="stylesheet" href="css/components.css?v=24">
   <link rel="stylesheet" href="css/sections.css?v=21">
   <link rel="stylesheet" href="css/print.css?v=21" media="print">
   <script>
@@ -399,65 +400,65 @@
           <article class="project project-de" aria-labelledby="p1-title">
             <header class="project-top">
               <span class="project-cat">Data Engineering</span>
-              <span class="project-status"><span class="status-dot-pulse status-dot-amber" aria-hidden="true"></span><span data-i18n="p.status.wip">in progress</span></span>
+              <span class="project-status project-status-done"><span class="status-dot-pulse status-dot-green" aria-hidden="true"></span><span data-i18n="p.status.done">completed</span></span>
             </header>
-            <h3 id="p1-title" class="project-name" data-i18n="p1.name">PropMatch Engine — PropTech Data Lakehouse</h3>
+            <h3 id="p1-title" class="project-name" data-i18n="p1.name">PropMatch Engine — Local PropTech Data Lakehouse</h3>
             <p class="project-problem" data-i18n="p1.problem">
-              Multi-source real-estate listings suffer from duplicate entities, inconsistent pricing/coordinates, and price anomalies — requiring a decoupled compute-storage lakehouse with zero silent data loss.
+              Vietnamese real-estate listings across Chợ Tốt &amp; Mogi suffer from duplicate entities, inconsistent pricing/coordinates, and price anomalies — requiring a $0 ACID Lakehouse with zero false merges and zero silent data loss.
             </p>
             <p class="project-impl" data-i18n="p1.impl" data-i18n-type="html">
-              Immutable Raw &amp; Dead-Letter storage on MinIO; Polars &amp; Pydantic normalization to Silver GeoParquet; multi-pass blocking + NetworkX graph Entity Resolution &amp; Z-score/IQR risk scoring into Gold via DuckDB Spatial and <code>dbt-duckdb</code>.
+              Multi-stream ingestion via <strong>Redpanda</strong> → immutable MinIO Raw (Versioning + Host Cold Backup) → Polars &amp; Pydantic → <strong>Apache Iceberg</strong> Silver &amp; Gold (3-pass blocking + NetworkX Graph Refinement) → <code>dbt-duckdb</code> Spatial Marts &amp; Z-score/IQR Risk Scoring orchestrated by <strong>Dagster</strong> + GitHub Actions CI.
             </p>
             <p class="project-tech" aria-label="Technologies">
               <span class="tech-label" data-i18n="p.techlabel">stack</span>
-              Python · Polars · DuckDB Spatial · dbt-duckdb · MinIO · GeoParquet · Docker
+              Redpanda · Apache Iceberg · Dagster · Polars · DuckDB Spatial · dbt-duckdb · MinIO · Docker · pytest
             </p>
             <div class="pipeline-flow" aria-label="Pipeline Architecture Flow">
               <span class="flow-label" data-i18n="p.flowlabel">Pipeline Architecture</span>
               <div class="flow-track">
                 <div class="flow-step">
                   <span class="flow-step-idx">01</span>
-                  <span class="flow-step-name">Crawler / Seed</span>
-                  <span class="flow-step-sub">Ingest</span>
+                  <span class="flow-step-name">Redpanda</span>
+                  <span class="flow-step-sub">Multi-stream</span>
                 </div>
                 <span class="flow-arrow" aria-hidden="true">→</span>
                 <div class="flow-step">
                   <span class="flow-step-idx">02</span>
-                  <span class="flow-step-name">MinIO Raw + DLQ</span>
-                  <span class="flow-step-sub">Immutable S3</span>
+                  <span class="flow-step-name">MinIO + DLQ</span>
+                  <span class="flow-step-sub">Raw + Backup</span>
                 </div>
                 <span class="flow-arrow" aria-hidden="true">→</span>
                 <div class="flow-step flow-step-highlight">
                   <span class="flow-step-idx">03</span>
-                  <span class="flow-step-name">Polars &amp; GeoParquet</span>
-                  <span class="flow-step-sub">Silver SoT</span>
+                  <span class="flow-step-name">Iceberg Silver</span>
+                  <span class="flow-step-sub">Polars + WKB</span>
                 </div>
                 <span class="flow-arrow" aria-hidden="true">→</span>
                 <div class="flow-step">
                   <span class="flow-step-idx">04</span>
-                  <span class="flow-step-name">Entity Resolution</span>
-                  <span class="flow-step-sub">DuckDB + NetworkX</span>
+                  <span class="flow-step-name">3-Pass ER</span>
+                  <span class="flow-step-sub">Graph + Gate</span>
                 </div>
                 <span class="flow-arrow" aria-hidden="true">→</span>
                 <div class="flow-step">
                   <span class="flow-step-idx">05</span>
-                  <span class="flow-step-name">Gold &amp; Spatial BI</span>
-                  <span class="flow-step-sub">dbt-duckdb</span>
+                  <span class="flow-step-name">dbt + Dagster</span>
+                  <span class="flow-step-sub">Spatial &amp; Risk</span>
                 </div>
               </div>
             </div>
             <p class="project-result">
               <span class="result-label" data-i18n="p.resultlabel">Outcome &amp; Verification</span>
-              <span data-i18n="p1.result" data-i18n-type="html">Zero silent data loss (DLQ + Review Queue quarantine), zero false merges in Gold, and 100% reproducible replay from immutable Raw storage</span>
+              <span data-i18n="p1.result" data-i18n-type="html">66/66 pytest &amp; 20/20 dbt build PASS; ER Precision 100% (F1 = 0.7647, 0 hard violations); DuckDB Spatial query 101.87 ms; full E2E smoke test in 7.58s ($0 infra)</span>
             </p>
             <div class="evidence" aria-label="Verification run log">
-              <span class="ev-label" data-i18n="p1.evlabel">lakehouse · develop branch</span>
-              <p class="ev-line"><span class="ev-prompt">$</span> docker compose exec etl python -m propmatch.pipeline --stage full</p>
-              <p class="ev-line"><span class="ev-mute" data-i18n="p1.evl2">raw → silver GeoParquet → multi-pass ER &amp; Z-score/IQR risk → gold</span></p>
+              <span class="ev-label" data-i18n="p1.evlabel">propmatch · 66 pytest · 20 dbt</span>
+              <p class="ev-line"><span class="ev-prompt">$</span> docker compose exec etl pytest -v &amp;&amp; python /app/scripts/smoke_test.py</p>
+              <p class="ev-line"><span class="ev-mute" data-i18n="p1.evl2">66/66 pytest · 20/20 dbt PASS · E2E smoke 7.58s · P=100% (0 hard violations)</span></p>
             </div>
             <footer class="project-links">
               <button type="button" class="btn-case-study" data-case="p1" data-i18n="p.casestudy">Architecture specs</button>
-              <a class="link-arrow" href="https://github.com/nguyendinhtanloc-Org/propmatch-engine/tree/develop" target="_blank" rel="noopener"
+              <a class="link-arrow" href="https://github.com/nguyendinhtanloc-Org/propmatch-engine" target="_blank" rel="noopener"
                 data-i18n="p.repo" data-i18n-type="html">Repository <span aria-hidden="true">→</span></a>
             </footer>
           </article>
@@ -628,6 +629,8 @@
               <span class="tech-badge"><svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.9 7.3.3-5.7 4.6 2 7.1-6-4.2-6 4.2 2-7.1L2.3 9.2l7.3-.3L12 2z"/></svg><span class="badge-name">Apache Spark</span></span>
               <span class="tech-badge"><svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm2 4v4h6V7H5zm8 0v4h6V7h-6zm-8 6v4h6v-4H5zm8 0v4h6v-4h-6z"/></svg><span class="badge-name">Polars</span></span>
               <span class="tech-badge"><svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3l6.8 3.8-3.4 1.9-6.8-3.8L12 4.3zM5.2 8.7l5.8 3.2v6.6l-5.8-3.2V8.7zm7.8 9.8v-6.6l5.8-3.2v6.6l-5.8-3.2z"/></svg><span class="badge-name">dbt Core</span></span>
+              <span class="tech-badge"><svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V14a3 3 0 1 1-2-2.83V7.07A5 5 0 1 0 13 16.93z"/></svg><span class="badge-name">Redpanda</span></span>
+              <span class="tech-badge"><svg class="badge-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v3H4V6zm0 5h10v3H4v-3zm0 5h16v3H4v-3z"/></svg><span class="badge-name">Dagster</span></span>
             </div>
           </div>
           <div class="skill-group skill-da">
@@ -1080,16 +1083,16 @@
     </div>
   </div>
 
-  <script src="js/i18n.js?v=23" defer></script>
-  <script src="js/endorsements.js?v=20" defer></script>
+  <script src="js/i18n.js?v=26" defer></script>
+  <script src="js/endorsements.js?v=25" defer></script>
   <script src="js/theme.js?v=20" defer></script>
   <script src="js/navigation.js?v=20" defer></script>
-  <script src="js/modal.js?v=23" defer></script>
+  <script src="js/modal.js?v=27" defer></script>
   <script src="js/contact-form.js?v=20" defer></script>
   <script src="js/project-filter.js?v=20" defer></script>
   <script src="js/terminal-runner.js?v=21" defer></script>
   <script src="js/clock.js?v=20" defer></script>
-  <script src="js/command-palette.js?v=20" defer></script>
+  <script src="js/command-palette.js?v=27" defer></script>
 </body>
 
 </html>

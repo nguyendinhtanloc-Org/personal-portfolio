@@ -37,8 +37,8 @@
     {
       initials: "NY",
       context: {
-        en: "Internship · QT-Data VN (9.0/10)",
-        vi: "Thực tập · QT-Data VN (9.0/10)"
+        en: "Internship · QT-Data VN",
+        vi: "Thực tập · QT-Data VN"
       },
       quote: {
         en: "“Serious work ethic, high sense of responsibility, and quick to grasp new operational workflows. Tan Loc proactively communicates with supervisors, resolves problems effectively, and consistently delivers assigned tasks with excellence.”",

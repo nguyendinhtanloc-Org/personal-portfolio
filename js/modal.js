@@ -69,62 +69,76 @@
   /* ---------- 2. Project Architecture Case Study Modal ---------- */
   var CASE_STUDIES = {
     p1: {
-      cat: "Data Engineering · Lakehouse",
-      repo: "https://github.com/nguyendinhtanloc-Org/propmatch-engine/tree/develop",
+      cat: "Data Engineering · PropTech Data Lakehouse (Completed)",
+      repo: "https://github.com/nguyendinhtanloc-Org/propmatch-engine",
       en: {
-        title: "PropMatch Engine — PropTech Data Lakehouse",
+        title: "PropMatch Engine — Local PropTech Data Lakehouse",
         summary:
-          "Solo 8-week production-grade local Data Lakehouse ($0 cloud cost) solving multi-source real-estate Entity Resolution, spatial price analytics, and listing anomaly detection with strictly decoupled Compute & Storage.",
-        highlightsTitle: "Core Architectural Guarantees",
+          "Solo 10-week production-grade local Data Lakehouse ($0 infra, 6 Docker containers) solving Vietnamese real-estate Entity Resolution (Chợ Tốt & Mogi), spatial price analytics, and robust Z-score/IQR risk scoring with Redpanda, Apache Iceberg (ACID/Time Travel), DuckDB Spatial, dbt-duckdb, Dagster, and GitHub Actions CI.",
+        highlightsTitle: "Core Architectural Guarantees & Verified Results",
         highlights: [
-          "Decoupled Compute & Storage: 100% open GeoParquet/Parquet on MinIO S3; in-process vectorized compute via Polars, DuckDB Spatial, and dbt-duckdb.",
-          "No Silent Data Loss: every schema or HTTP failure is routed to append-only Dead-Letter Storage (JSONL) with full traceback and retry tags.",
-          "Zero False Merge in Gold: multi-pass blocking + Dynamic Denominator Scoring + NetworkX conflict-driven graph refinement; ambiguous clusters (>500m drift) are quarantined to Review Queue."
+          "Resilient Streaming & ACID Storage: Multi-stream ingestion via Redpanda (Kafka-compatible), MinIO Bucket Versioning + Host Cold Backup (./backups/raw/), and Apache Iceberg ACID / Time Travel tables.",
+          "Zero False Merge & No Silent Loss: 3-Pass Union Blocking (recall = 1.0, dedup = 31.04%) + Dynamic Similarity (≥ 0.82) + NetworkX Graph Refinement achieves Precision = 100% (F1(H) = 0.7647, 0 hard violations); corrupt payloads route to DLQ and ambiguous clusters to Review Queue.",
+          "Orchestrated & CI-Verified: Dagster Web UI asset lineage with concurrency locks, 66/66 pytest unit & integration tests, 20/20 dbt-duckdb spatial mart builds PASS, and 7.58s full E2E smoke test."
         ],
-        tableTitle: "Source of Truth (SoT) Matrix",
-        headers: ["Layer", "Format & Path", "Authority & Mutability"],
+        tableTitle: "10-Week Engineering Verification Matrix",
+        figuresTitle: "Dagster Global Asset Lineage (Production Local UI)",
+        figures: [
+          {
+            src: "assets/images/projects/propmatch-dagster-lineage.jpg",
+            alt: "PropMatch Engine Dagster Global Asset Lineage graph from Redpanda ingestion through Iceberg Silver/Gold to dbt spatial marts",
+            caption: "Dagster Global Asset Lineage — orchestrating Redpanda ingestion, MinIO cold backup, Apache Iceberg Silver/Gold ER, Risk Scoring & dbt-duckdb spatial marts."
+          }
+        ],
+        headers: ["Benchmark / Gate", "Result", "Verification Artifact"],
         rows: [
-          ["Raw", "JSON/HTML gzip · s3://propmatch/raw/", "Primary Immutable SoT (Append-only + SHA-256)"],
-          ["Dead-Letter", "JSONL · s3://propmatch/dead_letter/", "Corrupt payload & parser audit trail (Append-only)"],
-          ["Silver", "GeoParquet · s3://propmatch/silver/", "Curated SoT (Normalized vnd_per_month & OGC geometry)"],
-          ["Gold", "GeoParquet · dim_canonical / fact_observation", "Business SoT (Atomic partition promotion)"],
-          ["Review Queue", "Parquet · s3://propmatch/review_queue/", "Quarantine SoT for hard/soft spatial conflicts"]
+          ["Unit & Integration Suite", "66 / 66 pytest passed", "GitHub Actions CI + MinIO kill-tests"],
+          ["dbt-duckdb Spatial Marts", "20 / 20 models & tests PASS", "DuckDB Spatial benchmark: 101.87 ms"],
+          ["3-Pass Blocking & ER", "Recall = 1.0 · Precision = 100%", "F1(H) = 0.7647 · 0 hard violations in Gold"],
+          ["Full E2E Smoke Test", "7.58 seconds ($0 Docker)", "Seed → Redpanda → Iceberg → Risk → Eval"],
+          ["Architecture Docs", "8 ADRs (ADR-001 → ADR-008)", "Final Report + 4-level Ablation Study"]
         ],
-        adrTitle: "Key Tech Trade-off · Why MinIO + Polars + DuckDB ($0) instead of Spark?",
+        adrTitle: "Key Tech Trade-off · Why Redpanda + Apache Iceberg + Polars + DuckDB ($0) instead of Spark?",
         adrSummary:
-          "For <1M real-estate listings (<50GB Parquet), a distributed JVM Spark cluster adds heavy memory overhead, 45–90s cold starts, and $150–$400/mo cloud cost without outperforming vectorized single-node execution.",
+          "For <1M real-estate listings (<50GB Parquet/Iceberg), a distributed JVM Spark cluster adds heavy memory overhead, 45–90s cold starts, and $150–$400/mo cloud cost without outperforming vectorized single-node execution.",
         adrPoints: [
-          "Zero JVM Overhead: Polars (Rust Arrow) + DuckDB Spatial run in-process inside Docker with <1.5s job spin-up.",
-          "S3-Compatible Decoupling: MinIO mirrors AWS S3 locally; migrating to cloud S3 only changes environment variables.",
-          "Deterministic Replay: Immutable Raw payloads + SHA-256 hashes rebuild Silver & Gold GeoParquet from scratch in 15–20 minutes."
+          "Zero JVM Overhead: Polars (Rust Arrow), PyIceberg, and DuckDB Spatial execute vectorized queries in-process (101.87 ms spatial benchmark, 7.58s E2E smoke test).",
+          "Production-Grade Semantics Locally: Redpanda (Kafka-compatible), MinIO S3 Versioning + Cold Backup, Apache Iceberg ACID/Time Travel, and Dagster mirror cloud production at $0."
         ]
       },
       vi: {
         title: "PropMatch Engine — Lakehouse hợp nhất & chấm điểm BĐS",
         summary:
-          "Hệ thống Modern Data Lakehouse chạy cục bộ dưới Docker ($0 chi phí đám mây), giải quyết 3 bài toán cốt lõi của dữ liệu BĐS: khử trùng lặp thực thể đa nguồn (Entity Resolution), chấm điểm rủi ro tin đăng và phân tích giá theo không gian địa lý.",
-        highlightsTitle: "Cam kết Kiến trúc Cốt lõi",
+          "Dự án cá nhân 10 tuần xây dựng Modern Data Lakehouse hoàn chỉnh (6 container Docker, chi phí $0) giải quyết 3 bài toán cốt lõi của dữ liệu BĐS Việt Nam (Chợ Tốt & Mogi): Entity Resolution (0% gộp nhầm), chấm điểm rủi ro giá Z-score/IQR và phân tích không gian địa lý với Redpanda, Apache Iceberg (ACID/Time Travel), DuckDB Spatial, dbt-duckdb, Dagster và GitHub Actions CI.",
+        highlightsTitle: "Cam kết Kiến trúc & Kết quả Kiểm định Thực tế",
         highlights: [
-          "Tách rời tuyệt đối Compute & Storage: Lưu trữ 100% trên MinIO (S3-compatible) định dạng mở GeoParquet/Parquet; tính toán in-process bằng Polars, DuckDB Spatial và dbt-duckdb.",
-          "No Silent Data Loss (Không mất dữ liệu âm thầm): Mọi lỗi HTTP hoặc lệch schema đều được lưu vết vào Dead-Letter Storage (JSONL) kèm error traceback.",
-          "Zero False Merge ở tầng Gold: Multi-pass Blocking + NetworkX Graph Refinement; các cụm xung đột (lệch toạ độ >500m) được cách ly tự động sang Review Queue."
+          "Streaming & Lưu trữ chuẩn ACID: Thu thập đa luồng qua Redpanda (tương thích Kafka), chống mất dữ liệu Raw bằng MinIO Bucket Versioning + Host Cold Backup (./backups/raw/) và bảng Apache Iceberg hỗ trợ ACID / Time Travel.",
+          "Zero False Merge & Không mất dữ liệu âm thầm: 3-Pass Union Blocking (recall = 1.0, dedup = 31.04%) + Dynamic Similarity (≥ 0.82) + NetworkX Graph Refinement đạt Precision = 100% (F1(H) = 0.7647, 0 hard violations); bản ghi lỗi vào DLQ, cụm nghi ngờ vào Review Queue.",
+          "Điều phối & Kiểm thử CI: Dagster Web UI quản lý Asset Lineage + concurrency lock, pass 66/66 pytest, 20/20 dbt-duckdb spatial marts và Smoke Test E2E trọn vòng chỉ 7.58 giây."
         ],
-        tableTitle: "Ma trận Phân định Source of Truth (SoT)",
-        headers: ["Tầng lưu trữ", "Định dạng & Đường dẫn", "Vai trò & Tính biến đổi"],
+        tableTitle: "Bảng Kết quả Kiểm định 10 Tuần",
+        figuresTitle: "Giao diện Vận hành Thực tế (Dagster Global Asset Lineage)",
+        figures: [
+          {
+            src: "assets/images/projects/propmatch-dagster-lineage.jpg",
+            alt: "Biểu đồ Dagster Global Asset Lineage của PropMatch Engine từ Redpanda, MinIO, Apache Iceberg đến dbt-duckdb",
+            caption: "Dagster Global Asset Lineage — điều phối xuyên suốt từ Redpanda ingestion, Cold Backup, Apache Iceberg Silver/Gold ER, Risk Scoring đến dbt-duckdb spatial marts."
+          }
+        ],
+        headers: ["Hạng mục Kiểm định", "Kết quả đo đạc", "Bằng chứng / Ghi chú"],
         rows: [
-          ["Raw", "JSON/HTML gzip · s3://propmatch/raw/", "Primary Immutable SoT (Bất biến, Append-only + SHA-256)"],
-          ["Dead-Letter", "JSONL · s3://propmatch/dead_letter/", "Lưu bản ghi lỗi phục vụ audit & sửa parser"],
-          ["Silver", "GeoParquet · s3://propmatch/silver/", "Curated SoT (Chuẩn hoá giá vnd_per_month & toạ độ OGC)"],
-          ["Gold", "GeoParquet · dim_canonical / fact_observation", "Business SoT (Thực thể duy nhất, Atomic promotion)"],
-          ["Review Queue", "Parquet · s3://propmatch/review_queue/", "Quarantine SoT cách ly các cụm xung đột"]
+          ["Unit & Integration Tests", "66 / 66 pytest passed", "GitHub Actions CI + MinIO kill-tests"],
+          ["dbt-duckdb Spatial Marts", "20 / 20 models & tests PASS", "DuckDB Spatial benchmark: 101.87 ms"],
+          ["3-Pass Blocking & ER", "Recall = 1.0 · Precision = 100%", "F1(H) = 0.7647 · 0 hard violations tại Gold"],
+          ["Smoke Test E2E trọn vòng", "7.58 giây ($0 Docker)", "Seed → Redpanda → Iceberg → Risk → Eval"],
+          ["Tài liệu Kiến trúc", "8 ADRs (ADR-001 → ADR-008)", "Final Report + Ablation Study 4 mức"]
         ],
-        adrTitle: "Quyết định Chọn Công nghệ · Vì sao chọn MinIO + Polars + DuckDB ($0) thay vì Spark?",
+        adrTitle: "Quyết định Chọn Công nghệ · Vì sao chọn Redpanda + Iceberg + Polars + DuckDB ($0) thay vì Spark?",
         adrSummary:
-          "Với quy mô dưới 1 triệu tin đăng (<50GB Parquet), cụm Spark phân tán (JVM) gây tốn RAM, khởi động chậm (45–90s) và tốn $150–$400/tháng mà không nhanh hơn xử lý vector hóa in-process.",
+          "Với quy mô dưới 1 triệu tin đăng (<50GB Parquet/Iceberg), cụm Spark phân tán (JVM) gây tốn RAM, khởi động chậm (45–90s) và tốn $150–$400/tháng mà không nhanh hơn xử lý vector hóa in-process.",
         adrPoints: [
-          "Loại bỏ JVM Overhead: Polars (Rust Arrow) + DuckDB Spatial thực thi in-process trong Docker với thời gian khởi động <1.5 giây.",
-          "Tách rời Compute & Storage chuẩn S3: MinIO đóng vai trò Object Storage cục bộ; chuyển lên AWS S3 chỉ cần đổi biến môi trường.",
-          "Replay Tái lập 100%: Dữ liệu Raw bất biến kèm mã băm SHA-256 cho phép dựng lại toàn bộ Silver & Gold GeoParquet trong 15–20 phút."
+          "Loại bỏ JVM Overhead: Polars (Rust Arrow), PyIceberg và DuckDB Spatial thực thi in-process (benchmark không gian 101.87 ms, toàn bộ Smoke Test E2E 7.58 giây).",
+          "Chuẩn Production ngay trên Local: Redpanda (Kafka API), MinIO Versioning + Cold Backup, Apache Iceberg ACID/Time Travel và Dagster tái hiện đầy đủ kiến trúc doanh nghiệp với chi phí $0."
         ]
       }
     },
@@ -276,7 +290,7 @@
     },
     adr1: {
       cat: "ADR-01 · PropMatch Engine Lakehouse",
-      repo: "https://github.com/nguyendinhtanloc-Org/propmatch-engine/tree/develop",
+      repo: "https://github.com/nguyendinhtanloc-Org/propmatch-engine",
       en: {
         title: "Why MinIO + Polars + DuckDB Spatial ($0) instead of a Spark Cluster",
         summary:
@@ -318,7 +332,7 @@
     },
     adr2: {
       cat: "ADR-02 · Computer Vision Active Learning",
-      repo: "https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning/tree/develop",
+      repo: "https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning",
       en: {
         title: "Preventing Batch Diversity Collapse with 3D IPF / Sinkhorn",
         summary:
@@ -541,7 +555,7 @@
         csBody.appendChild(fTitle);
       }
       var figGrid = document.createElement("div");
-      figGrid.className = "cs-figures-grid";
+      figGrid.className = "cs-figures-grid" + (content.figures.length === 1 ? " is-single" : "");
       content.figures.forEach(function (fig) {
         var figure = document.createElement("figure");
         figure.className = "cs-figure";
@@ -681,14 +695,14 @@
         "• Định hướng: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) (TP.HCM / Đồng Nai)\n" +
         "• Kinh nghiệm: Thực tập sinh Cloud & Data @ AWS FCAJ (10–12/2026) | Thực tập sinh Phân tích Dữ liệu @ QT-Data VN (10–11/2026)\n" +
         "• Công bố khoa học: Đồng tác giả bài báo Tạp chí JTE (DOI: 10.54644/jte.2026.2148)\n" +
-        "• Dự án hoàn thành: GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20 tests) & BDD100K Stratified Active Learning (+2.08% mAP50, 35/35 tests)\n" +
-        "• Liên hệ: ndtl05062005@gmail.com | +84 966 150 875 | https://github.com/nguyendinhtanloc"
+        "• Dự án hoàn thành: PropMatch Engine (Redpanda + Iceberg + Dagster + dbt, 66/66 pytest) | GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20/20 tests) | BDD100K Active Learning (+2.08% mAP50, 35/35 tests)\n" +
+        "• Liên hệ: ndtl05062005@gmail.com | +84 966 150 875 | https://nguyendinhtanloc.vercel.app"
       : "Nguyen Dinh Tan Loc — B.Eng. in Data Engineering at HCMUTE (Expected Graduation: 2027)\n" +
         "• Focus: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) Internships (HCM / Dong Nai)\n" +
         "• Experience: Cloud & Data Intern @ AWS FCAJ (10–12/2026) | Data Analyst Intern @ QT-Data VN (10–11/2026)\n" +
         "• Publication: Co-author in Journal of Technical Education Science (DOI: 10.54644/jte.2026.2148)\n" +
-        "• Shipped Projects: GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20 tests) & BDD100K Stratified Active Learning (+2.08% mAP50, 35/35 tests)\n" +
-        "• Contact: ndtl05062005@gmail.com | +84 966 150 875 | https://github.com/nguyendinhtanloc";
+        "• Shipped Projects: PropMatch Engine (Redpanda + Iceberg + Dagster + dbt, 66/66 pytest) | GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20/20 tests) | BDD100K Active Learning (+2.08% mAP50, 35/35 tests)\n" +
+        "• Contact: ndtl05062005@gmail.com | +84 966 150 875 | https://nguyendinhtanloc.vercel.app";
 
     function notify() {
       if (window.PF_TOAST && typeof window.PF_TOAST.show === "function") {
@@ -905,8 +919,16 @@
       vi: "Chuẩn hóa dữ liệu tốc độ cao dạng cột in-process (Raw JSON/HTML → Silver OGC GeoParquet) trong PropMatch Engine."
     },
     "dbt Core": {
-      en: "Builds staging → intermediate → gold marts and data quality tests in PropMatch Engine via dbt-duckdb.",
-      vi: "Xây dựng các tầng biến đổi staging → intermediate → gold và kiểm thử dữ liệu trong PropMatch Engine qua dbt-duckdb."
+      en: "Builds 20/20 passing spatial marts & audit tests (staging → intermediate → marts) in PropMatch Engine via dbt-duckdb.",
+      vi: "Xây dựng 20/20 spatial marts & kiểm thử pass (staging → intermediate → marts) trong PropMatch Engine qua dbt-duckdb."
+    },
+    "Redpanda": {
+      en: "Kafka-compatible multi-stream ingestion broker (topic listings.raw) feeding PropMatch Engine Raw + Cold Backup.",
+      vi: "Broker streaming tương thích Kafka (topic listings.raw) thu thập đa luồng Chợ Tốt & Mogi trong PropMatch Engine."
+    },
+    "Dagster": {
+      en: "Asset-based orchestration UI with concurrency locks and Global Asset Lineage across PropMatch Engine.",
+      vi: "Điều phối pipeline theo Asset Lineage và khóa đồng thời (concurrency lock) trên Dagster Web UI cho PropMatch Engine."
     },
     "Amazon Athena": {
       en: "Serverless Engine v3 query layer in GHN AWS CDK AnalyticsStack replacing Glue PySpark for Iceberg curation and Gold SLA marts.",
@@ -953,8 +975,8 @@
       vi: "Đóng gói toàn bộ hạ tầng local: LocalStack + MinIO + Iceberg REST + Trino 435 (GHN) và môi trường thực nghiệm tái lập."
     },
     "pytest": {
-      en: "Automated verification across both shipped projects: 35/35 tests in BDD100K Active Learning and 20/20 Lakehouse/CDK tests in GHN.",
-      vi: "Kiểm thử tự động trên cả 2 dự án hoàn thành: 35/35 tests ở BDD100K Active Learning và 20/20 Lakehouse/CDK tests ở GHN."
+      en: "Automated verification across all 3 shipped projects: 66/66 in PropMatch Engine, 35/35 in BDD100K, and 20/20 Lakehouse/CDK tests in GHN.",
+      vi: "Kiểm thử tự động trên cả 3 dự án hoàn thành: 66/66 tests ở PropMatch Engine, 35/35 ở BDD100K và 20/20 Lakehouse/CDK tests ở GHN."
     },
     "Git": {
       en: "Feature-branch & PR workflow (feature/lakehouse, feature/multi-shop-star-schema), code review, and CI lint/test checks.",
