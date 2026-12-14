@@ -691,15 +691,15 @@
   function copyRecruiterPitch() {
     var lang = getLang();
     var text = lang === "vi"
-      ? "Nguyễn Đình Tấn Lộc — Sinh viên Kỹ thuật Dữ liệu tại HCMUTE (Tốt nghiệp dự kiến 2027)\n" +
+      ? "Nguyễn Đình Tấn Lộc — Sinh viên Kỹ thuật Dữ liệu tại HCMUTE (GPA: 3.24/4.00 · Tốt nghiệp dự kiến 2027)\n" +
         "• Định hướng: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) (TP.HCM / Đồng Nai)\n" +
-        "• Kinh nghiệm: Thực tập sinh Cloud & Data @ AWS FCAJ (10–12/2026) | Thực tập sinh Phân tích Dữ liệu @ QT-Data VN (10–11/2026)\n" +
+        "• Kinh nghiệm: Thực tập sinh Phân tích Dữ liệu @ QT-Data VN (09–11/2026) | Học viên Cloud & DE @ AWS FCAJ (10–12/2026)\n" +
         "• Công bố khoa học: Đồng tác giả bài báo Tạp chí JTE (DOI: 10.54644/jte.2026.2148)\n" +
         "• Dự án hoàn thành: PropMatch Engine (Redpanda + Iceberg + Dagster + dbt, 66/66 pytest) | GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20/20 tests) | BDD100K Active Learning (+2.08% mAP50, 35/35 tests)\n" +
         "• Liên hệ: ndtl05062005@gmail.com | +84 966 150 875 | https://nguyendinhtanloc.vercel.app"
-      : "Nguyen Dinh Tan Loc — B.Eng. in Data Engineering at HCMUTE (Expected Graduation: 2027)\n" +
+      : "Nguyen Dinh Tan Loc — B.Eng. in Data Engineering at HCMUTE (GPA: 3.24/4.00 · Expected Graduation: 2027)\n" +
         "• Focus: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) Internships (HCM / Dong Nai)\n" +
-        "• Experience: Cloud & Data Intern @ AWS FCAJ (10–12/2026) | Data Analyst Intern @ QT-Data VN (10–11/2026)\n" +
+        "• Experience: Data Analyst Intern @ QT-Data VN (09–11/2026) | Cloud & DE Trainee @ AWS FCAJ (10–12/2026)\n" +
         "• Publication: Co-author in Journal of Technical Education Science (DOI: 10.54644/jte.2026.2148)\n" +
         "• Shipped Projects: PropMatch Engine (Redpanda + Iceberg + Dagster + dbt, 66/66 pytest) | GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20/20 tests) | BDD100K Active Learning (+2.08% mAP50, 35/35 tests)\n" +
         "• Contact: ndtl05062005@gmail.com | +84 966 150 875 | https://nguyendinhtanloc.vercel.app";
@@ -749,9 +749,9 @@
       "ORG;CHARSET=UTF-8:HCMUTE (Class of 2027)",
       "TEL;TYPE=CELL:+84966150875",
       "EMAIL;TYPE=INTERNET:ndtl05062005@gmail.com",
-      "URL:https://github.com/nguyendinhtanloc",
+      "URL:https://nguyendinhtanloc.vercel.app/",
       "ADR;TYPE=HOME;CHARSET=UTF-8:;;Ho Chi Minh City & Dong Nai;;;Vietnam",
-      "NOTE;CHARSET=UTF-8:B.Eng. Data Engineering @ HCMUTE (2027) | Intern @ AWS FCAJ & QT-Data VN | JTE Author (DOI: 10.54644/jte.2026.2148)",
+      "NOTE;CHARSET=UTF-8:B.Eng. Data Engineering @ HCMUTE (2027, GPA 3.24/4.00) | DA Intern @ QT-Data VN | Trainee @ AWS FCAJ | JTE Author (DOI: 10.54644/jte.2026.2148)",
       "END:VCARD"
     ].join("\r\n");
 
@@ -955,8 +955,8 @@
       vi: "Thiết kế CSDL quan hệ, tối ưu chỉ mục và truy vấn phân tích SQL trong đồ án và thực tập doanh nghiệp."
     },
     "Pandas": {
-      en: "Statistical analysis (Paired t-test, Cohen's d, Shannon entropy) and ablation CSV aggregation in BDD100K Active Learning.",
-      vi: "Phân tích kiểm định thống kê (Paired t-test, Cohen's d, Shannon entropy) và tổng hợp bảng ablation trong BDD100K."
+      en: "Automated cleaning, composite-key deduplication & 5-dimension DAMA quality checks at QT-Data VN, plus statistical analysis (Paired t-test, Cohen's d) in BDD100K.",
+      vi: "Làm sạch, khử trùng khóa ghép và kiểm soát chất lượng 5 tiêu chí DAMA trong pipeline thực tập tại QT-Data VN, cùng kiểm định thống kê trong BDD100K."
     },
     "PyTorch": {
       en: "Deep learning runtime for BDD100K active learning experiments (Kaggle T4) and JTE 2026 folk-tale visualization research.",

@@ -45,7 +45,7 @@ window.PF_I18N = (function () {
     "about.p1":
       "Tôi là sinh viên ngành Kỹ thuật Dữ liệu tại HCMUTE (dự kiến tốt nghiệp 2027), với định hướng chuyên môn trọng tâm là Data Engineering (DE), tiếp nối bởi Data Analytics (DA) và Computer Vision (CV). Tôi yêu thích việc tự động hóa các luồng dữ liệu thô thành tài sản dữ liệu có cấu trúc và tin cậy.",
     "about.p2":
-      "<strong>Kinh nghiệm thực tế &amp; Nghiên cứu:</strong> Tôi đã tích lũy kinh nghiệm làm việc thực tế qua các kỳ thực tập tại AWS FCAJ và QT-Data VN, đồng thời là đồng tác giả bài báo nghiên cứu khoa học xuất bản trên Tạp chí Giáo dục Kỹ thuật (JTE).",
+      "<strong>Kinh nghiệm thực tế &amp; Nghiên cứu:</strong> Tôi đã tích lũy kinh nghiệm thực tế qua kỳ thực tập Data Analyst tại QT-Data VN và chương trình AWS First Cloud AI Journey (FCAJ), đồng thời là đồng tác giả bài báo nghiên cứu khoa học xuất bản trên Tạp chí Giáo dục Kỹ thuật (JTE).",
     "about.p3":
       "<strong>Mục tiêu hiện tại:</strong> Tìm kiếm cơ hội thực tập (Internship) tại khu vực TP.HCM hoặc Đồng Nai để trực tiếp tham gia xây dựng pipeline dữ liệu, hệ thống phân tích và ứng dụng thị giác máy tính trong môi trường doanh nghiệp.",
     "about.margin":
@@ -129,16 +129,16 @@ window.PF_I18N = (function () {
     "exp.badge": "Kinh nghiệm · Lộ trình",
     "exp.title": "Nơi công việc đã diễn ra",
     "tl1.date":
-      "10/2026 — 12/2026<span class=\"now-label\" aria-label=\"current\">thực tập</span>",
-    "tl1.title": "Thực tập sinh Điện toán đám mây & Dữ liệu",
-    "tl1.org": "AWS FCAJ",
+      "10/2026 — 12/2026<span class=\"now-label\" aria-label=\"current\">trainee</span>",
+    "tl1.title": "Học viên Cloud & Kỹ thuật Dữ liệu (Tự học)",
+    "tl1.org": "AWS First Cloud AI Journey (FCAJ)",
     "tl1.desc":
-      "Phụ trách xây dựng module Apache Iceberg Serverless Lakehouse (Trino / Amazon Athena v3 / AWS CDK Step Functions) trong dự án nhóm 5 thành viên trên hạ tầng AWS.",
-    "tl2.date": "10/2026 — 11/2026",
-    "tl2.title": "Thực tập sinh Phân tích Dữ liệu (DA Intern)",
+      "Thực hành các bài lab AWS (IAM, S3, Glue, Athena, Step Functions, CDK) và phụ trách xây dựng module Apache Iceberg Serverless Lakehouse trong dự án capstone nhóm 5 thành viên.",
+    "tl2.date": "09/2026 — 11/2026",
+    "tl2.title": "Thực tập sinh Phân tích Dữ liệu (Remote)",
     "tl2.org": "QT-Data Việt Nam (QT-Data VN)",
     "tl2.desc":
-      "Tham gia vận hành dữ liệu doanh nghiệp, tự động hóa quy trình trích xuất và phân tích dữ liệu phục vụ vận hành.",
+      "Xây dựng pipeline Python (pandas, Selenium) tự động với khử trùng khóa ghép, kiểm soát chất lượng 5 tiêu chí DAMA và cơ chế tự khôi phục (3x retry, 10x reconnect), cùng luồng làm giàu dữ liệu qua Gemini API & Google Apps Script có vùng trung gian và cổng duyệt trước khi ghi bảng tổng.",
     "tl3.date": "03/2026 — 08/2026",
     "tl3.title": "Nghiên cứu khoa học · Bài báo Tạp chí JTE",
     "tl3.org": "HCMUTE · Tạp chí Giáo dục Kỹ thuật",
@@ -159,7 +159,7 @@ window.PF_I18N = (function () {
     "tl5.title": "Kỹ sư Kỹ thuật Dữ liệu",
     "tl5.org": "ĐH Sư phạm Kỹ thuật TP.HCM (HCMUTE)",
     "tl5.desc":
-      "Chuyên ngành Kỹ thuật Dữ liệu: pipeline dữ liệu, hệ thống phân tán, phân tích dữ liệu và thị giác máy tính. Dự kiến tốt nghiệp: 2027.",
+      "Chuyên ngành Kỹ thuật Dữ liệu: pipeline dữ liệu, hệ thống phân tán, phân tích dữ liệu và thị giác máy tính. GPA: 3.24/4.00 · Dự kiến tốt nghiệp: 2027.",
 
     /* cert modal */
     "cert.btn.view": "Xem chứng chỉ ↗",

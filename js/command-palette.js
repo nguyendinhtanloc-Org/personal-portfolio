@@ -109,7 +109,7 @@
 
     var SHELL_COMMANDS = {
       help: "Commands: >whoami · >stack · >projects · >paper · >contact",
-      whoami: "Nguyen Dinh Tan Loc · B.Eng. Data Engineering @ HCMUTE (2027) · Intern @ AWS FCAJ & QT-Data VN · Mentor @ HCMUTE RTIC",
+      whoami: "Nguyen Dinh Tan Loc · B.Eng. Data Engineering @ HCMUTE (2027, GPA 3.24/4.00) · DA Intern @ QT-Data VN · Trainee @ AWS FCAJ · Mentor @ HCMUTE RTIC",
       stack: "DE: Python, SQL, Apache Iceberg, Athena v3, Trino, AWS CDK, Redpanda, Dagster, Polars, DuckDB, dbt | CV: PyTorch, YOLOv8, OpenCV",
       projects: "1) PropMatch Engine (66/66 pytest, 20/20 dbt) | 2) GHN Iceberg Lakehouse (20/20 tests) | 3) BDD100K Active Learning (+2.08% mAP50, 35/35 tests)",
       paper: "JTE Journal (2026): Vietnamese Folk-Tale Comics Generation · DOI: 10.54644/jte.2026.2148",
