@@ -69,10 +69,10 @@
   /* ---------- 2. Project Architecture Case Study Modal ---------- */
   var CASE_STUDIES = {
     p1: {
-      cat: "Data Engineering · Production Local Lakehouse v5.0 (Completed)",
+      cat: "Data Engineering · PropTech Data Lakehouse (Completed)",
       repo: "https://github.com/nguyendinhtanloc-Org/propmatch-engine",
       en: {
-        title: "PropMatch Engine — Production Local Data Lakehouse (v5.0)",
+        title: "PropMatch Engine — Local PropTech Data Lakehouse",
         summary:
           "Solo 10-week production-grade local Data Lakehouse ($0 infra, 6 Docker containers) solving Vietnamese real-estate Entity Resolution (Chợ Tốt & Mogi), spatial price analytics, and robust Z-score/IQR risk scoring with Redpanda, Apache Iceberg (ACID/Time Travel), DuckDB Spatial, dbt-duckdb, Dagster, and GitHub Actions CI.",
         highlightsTitle: "Core Architectural Guarantees & Verified Results",
@@ -81,7 +81,7 @@
           "Zero False Merge & No Silent Loss: 3-Pass Union Blocking (recall = 1.0, dedup = 31.04%) + Dynamic Similarity (≥ 0.82) + NetworkX Graph Refinement achieves Precision = 100% (F1(H) = 0.7647, 0 hard violations); corrupt payloads route to DLQ and ambiguous clusters to Review Queue.",
           "Orchestrated & CI-Verified: Dagster Web UI asset lineage with concurrency locks, 66/66 pytest unit & integration tests, 20/20 dbt-duckdb spatial mart builds PASS, and 7.58s full E2E smoke test."
         ],
-        tableTitle: "10-Week Engineering Verification Matrix (v5.0 Release)",
+        tableTitle: "10-Week Engineering Verification Matrix",
         figuresTitle: "Dagster Global Asset Lineage (Production Local UI)",
         figures: [
           {
@@ -107,7 +107,7 @@
         ]
       },
       vi: {
-        title: "PropMatch Engine — Production Local Data Lakehouse (v5.0)",
+        title: "PropMatch Engine — Lakehouse hợp nhất & chấm điểm BĐS",
         summary:
           "Dự án cá nhân 10 tuần xây dựng Modern Data Lakehouse hoàn chỉnh (6 container Docker, chi phí $0) giải quyết 3 bài toán cốt lõi của dữ liệu BĐS Việt Nam (Chợ Tốt & Mogi): Entity Resolution (0% gộp nhầm), chấm điểm rủi ro giá Z-score/IQR và phân tích không gian địa lý với Redpanda, Apache Iceberg (ACID/Time Travel), DuckDB Spatial, dbt-duckdb, Dagster và GitHub Actions CI.",
         highlightsTitle: "Cam kết Kiến trúc & Kết quả Kiểm định Thực tế",
@@ -116,7 +116,7 @@
           "Zero False Merge & Không mất dữ liệu âm thầm: 3-Pass Union Blocking (recall = 1.0, dedup = 31.04%) + Dynamic Similarity (≥ 0.82) + NetworkX Graph Refinement đạt Precision = 100% (F1(H) = 0.7647, 0 hard violations); bản ghi lỗi vào DLQ, cụm nghi ngờ vào Review Queue.",
           "Điều phối & Kiểm thử CI: Dagster Web UI quản lý Asset Lineage + concurrency lock, pass 66/66 pytest, 20/20 dbt-duckdb spatial marts và Smoke Test E2E trọn vòng chỉ 7.58 giây."
         ],
-        tableTitle: "Bảng Kết quả Kiểm định 10 Tuần (Bản phát hành v5.0)",
+        tableTitle: "Bảng Kết quả Kiểm định 10 Tuần",
         figuresTitle: "Giao diện Vận hành Thực tế (Dagster Global Asset Lineage)",
         figures: [
           {
@@ -919,16 +919,16 @@
       vi: "Chuẩn hóa dữ liệu tốc độ cao dạng cột in-process (Raw JSON/HTML → Silver OGC GeoParquet) trong PropMatch Engine."
     },
     "dbt Core": {
-      en: "Builds 20/20 passing spatial marts & audit tests (staging → intermediate → marts) in PropMatch Engine v5.0 via dbt-duckdb.",
-      vi: "Xây dựng 20/20 spatial marts & kiểm thử pass (staging → intermediate → marts) trong PropMatch Engine v5.0 qua dbt-duckdb."
+      en: "Builds 20/20 passing spatial marts & audit tests (staging → intermediate → marts) in PropMatch Engine via dbt-duckdb.",
+      vi: "Xây dựng 20/20 spatial marts & kiểm thử pass (staging → intermediate → marts) trong PropMatch Engine qua dbt-duckdb."
     },
     "Redpanda": {
-      en: "Kafka-compatible multi-stream ingestion broker (topic listings.raw) feeding PropMatch Engine v5.0 Raw + Cold Backup.",
-      vi: "Broker streaming tương thích Kafka (topic listings.raw) thu thập đa luồng Chợ Tốt & Mogi trong PropMatch Engine v5.0."
+      en: "Kafka-compatible multi-stream ingestion broker (topic listings.raw) feeding PropMatch Engine Raw + Cold Backup.",
+      vi: "Broker streaming tương thích Kafka (topic listings.raw) thu thập đa luồng Chợ Tốt & Mogi trong PropMatch Engine."
     },
     "Dagster": {
-      en: "Asset-based orchestration UI with concurrency locks and Global Asset Lineage across PropMatch Engine v5.0.",
-      vi: "Điều phối pipeline theo Asset Lineage và khóa đồng thời (concurrency lock) trên Dagster Web UI cho PropMatch Engine v5.0."
+      en: "Asset-based orchestration UI with concurrency locks and Global Asset Lineage across PropMatch Engine.",
+      vi: "Điều phối pipeline theo Asset Lineage và khóa đồng thời (concurrency lock) trên Dagster Web UI cho PropMatch Engine."
     },
     "Amazon Athena": {
       en: "Serverless Engine v3 query layer in GHN AWS CDK AnalyticsStack replacing Glue PySpark for Iceberg curation and Gold SLA marts.",
@@ -975,8 +975,8 @@
       vi: "Đóng gói toàn bộ hạ tầng local: LocalStack + MinIO + Iceberg REST + Trino 435 (GHN) và môi trường thực nghiệm tái lập."
     },
     "pytest": {
-      en: "Automated verification across all 3 shipped projects: 66/66 in PropMatch v5.0, 35/35 in BDD100K, and 20/20 Lakehouse/CDK tests in GHN.",
-      vi: "Kiểm thử tự động trên cả 3 dự án hoàn thành: 66/66 tests ở PropMatch v5.0, 35/35 ở BDD100K và 20/20 Lakehouse/CDK tests ở GHN."
+      en: "Automated verification across all 3 shipped projects: 66/66 in PropMatch Engine, 35/35 in BDD100K, and 20/20 Lakehouse/CDK tests in GHN.",
+      vi: "Kiểm thử tự động trên cả 3 dự án hoàn thành: 66/66 tests ở PropMatch Engine, 35/35 ở BDD100K và 20/20 Lakehouse/CDK tests ở GHN."
     },
     "Git": {
       en: "Feature-branch & PR workflow (feature/lakehouse, feature/multi-shop-star-schema), code review, and CI lint/test checks.",

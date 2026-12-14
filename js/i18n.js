@@ -83,14 +83,14 @@ window.PF_I18N = (function () {
     "p.resultlabel": "Kết quả & kiểm định",
     "p.casestudy": "Chi tiết kiến trúc",
     "p.repo": 'Mã nguồn <span aria-hidden="true">→</span>',
-    "p1.name": "PropMatch Engine — Production Local Lakehouse (v5.0)",
+    "p1.name": "PropMatch Engine — Lakehouse hợp nhất & chấm điểm BĐS",
     "p1.problem":
       "Tin đăng bất động sản Việt Nam (Chợ Tốt, Mogi) bị trùng lặp thực thể, lệch chuẩn giá/tọa độ và bất thường giá — cần Lakehouse chuẩn ACID ($0) với cam kết 0% gộp nhầm và không mất dữ liệu âm thầm.",
     "p1.impl":
       "Thu thập đa luồng qua <strong>Redpanda</strong> → MinIO Raw bất biến (Versioning + Host Cold Backup) → Polars &amp; Pydantic → <strong>Apache Iceberg</strong> Silver &amp; Gold (3-pass blocking + NetworkX Graph Refinement) → <code>dbt-duckdb</code> Spatial Marts &amp; Z-score/IQR Risk Scoring điều phối bằng <strong>Dagster</strong> + GitHub Actions CI.",
     "p1.result":
       "66/66 pytest &amp; 20/20 dbt build PASS; Entity Resolution đạt Precision 100% (F1 = 0.7647, 0 hard violations); truy vấn DuckDB Spatial 101.87 ms; Smoke Test E2E trọn vòng 7.58s ($0 hạ tầng)",
-    "p1.evlabel": "propmatch v5.0 · 66 pytest · 20 dbt",
+    "p1.evlabel": "propmatch · 66 pytest · 20 dbt",
     "p1.evl2": "66/66 pytest · 20/20 dbt PASS · Smoke E2E 7.58s · P=100% (0 hard violations)",
     "p4.name": "GHN Logistics Serverless Lakehouse (Apache Iceberg)",
     "p4.problem":
