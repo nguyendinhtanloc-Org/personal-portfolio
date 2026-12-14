@@ -136,7 +136,7 @@ window.PF_I18N = (function () {
     "tl1.desc":
       "Phụ trách xây dựng module Apache Iceberg Serverless Lakehouse (Trino / Amazon Athena v3 / AWS CDK Step Functions) trong dự án nhóm 5 thành viên trên hạ tầng AWS.",
     "tl2.date": "10/2026 — 11/2026",
-    "tl2.title": "Thực tập sinh Dữ liệu",
+    "tl2.title": "Thực tập sinh Phân tích Dữ liệu (DA Intern)",
     "tl2.org": "QT-Data Việt Nam (QT-Data VN)",
     "tl2.desc":
       "Tham gia vận hành dữ liệu doanh nghiệp, tự động hóa quy trình trích xuất và phân tích dữ liệu phục vụ vận hành.",

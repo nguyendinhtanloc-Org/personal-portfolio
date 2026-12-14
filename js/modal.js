@@ -679,13 +679,13 @@
     var text = lang === "vi"
       ? "Nguyễn Đình Tấn Lộc — Sinh viên Kỹ thuật Dữ liệu tại HCMUTE (Tốt nghiệp dự kiến 2027)\n" +
         "• Định hướng: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) (TP.HCM / Đồng Nai)\n" +
-        "• Kinh nghiệm: Thực tập sinh Cloud & Data @ AWS FCAJ (10–12/2026) | Thực tập sinh Dữ liệu @ QT-Data VN (10–11/2026)\n" +
+        "• Kinh nghiệm: Thực tập sinh Cloud & Data @ AWS FCAJ (10–12/2026) | Thực tập sinh Phân tích Dữ liệu @ QT-Data VN (10–11/2026)\n" +
         "• Công bố khoa học: Đồng tác giả bài báo Tạp chí JTE (DOI: 10.54644/jte.2026.2148)\n" +
         "• Dự án hoàn thành: GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20 tests) & BDD100K Stratified Active Learning (+2.08% mAP50, 35/35 tests)\n" +
         "• Liên hệ: ndtl05062005@gmail.com | +84 966 150 875 | https://github.com/nguyendinhtanloc"
       : "Nguyen Dinh Tan Loc — B.Eng. in Data Engineering at HCMUTE (Expected Graduation: 2027)\n" +
         "• Focus: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) Internships (HCM / Dong Nai)\n" +
-        "• Experience: Cloud & Data Intern @ AWS FCAJ (10–12/2026) | Data Intern @ QT-Data VN (10–11/2026)\n" +
+        "• Experience: Cloud & Data Intern @ AWS FCAJ (10–12/2026) | Data Analyst Intern @ QT-Data VN (10–11/2026)\n" +
         "• Publication: Co-author in Journal of Technical Education Science (DOI: 10.54644/jte.2026.2148)\n" +
         "• Shipped Projects: GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20 tests) & BDD100K Stratified Active Learning (+2.08% mAP50, 35/35 tests)\n" +
         "• Contact: ndtl05062005@gmail.com | +84 966 150 875 | https://github.com/nguyendinhtanloc";
