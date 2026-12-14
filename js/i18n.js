@@ -43,14 +43,11 @@ window.PF_I18N = (function () {
     "about.badge": "Giới thiệu · Bản thân",
     "about.title": "Đôi nét trung thực về bản thân",
     "about.p1":
-      "Tôi là sinh viên ngành Kỹ thuật Dữ liệu tại HCMUTE (dự kiến tốt nghiệp 2027), với định hướng chuyên môn trọng tâm là Data Engineering (DE), tiếp nối bởi Data Analytics (DA) và Computer Vision (CV). Tôi yêu thích việc tự động hóa các luồng dữ liệu thô thành tài sản dữ liệu có cấu trúc và tin cậy.",
+      "Sinh viên Kỹ thuật Dữ liệu tại HCMUTE (khóa 2027), tập trung xây dựng Data Lakehouse tự động, tối ưu chi phí (Apache Iceberg, dbt, AWS) và các pipeline Thị giác Máy tính tái lập được.",
     "about.p2":
-      "<strong>Kinh nghiệm thực tế &amp; Nghiên cứu:</strong> Tôi đã tích lũy kinh nghiệm làm việc thực tế qua các kỳ thực tập tại AWS FCAJ và QT-Data VN, đồng thời là đồng tác giả bài báo nghiên cứu khoa học xuất bản trên Tạp chí Giáo dục Kỹ thuật (JTE).",
-    "about.p3":
-      "<strong>Mục tiêu hiện tại:</strong> Tìm kiếm cơ hội thực tập (Internship) tại khu vực TP.HCM hoặc Đồng Nai để trực tiếp tham gia xây dựng pipeline dữ liệu, hệ thống phân tích và ứng dụng thị giác máy tính trong môi trường doanh nghiệp.",
+      "<strong>Đang tìm kiếm:</strong> Cơ hội thực tập Data Engineering, Data Analytics hoặc Computer Vision tại TP.HCM hoặc Đồng Nai.",
     "about.margin":
-      "Ranh giới giữa sản phẩm thật và bản vẽ lý thuyết: " +
-      "nhận định chưa chứng minh chỉ là <em>ước tính</em>, không bao giờ nhận là kết quả.",
+      "Mọi con số trên trang này đều có kiểm thử tự động hoặc log tái lập đi kèm — không ước lượng cảm tính.",
     "about.portrait.cap": "Tấn Lộc · Kỹ thuật Dữ liệu",
     "bento.story.tag": "Câu chuyện & Phương pháp",
     "bento.quote":
@@ -76,7 +73,7 @@ window.PF_I18N = (function () {
     "projects.badge": "Dự án · Kỹ nghệ",
     "projects.title": "Dự án chọn lọc, theo lĩnh vực",
     "projects.note":
-      "Lakehouse tách rời Compute & Storage, phân tích hỗ trợ quyết định và Active Learning phân tầng theo Metadata.",
+      "Data Lakehouse (AWS & Local) và Thị giác Máy tính phân tầng theo Metadata — bấm từng dự án để xem kiến trúc chi tiết.",
     "p.status.done": "hoàn thành",
     "p.techlabel": "công nghệ",
     "p.flowlabel": "Kiến trúc luồng dữ liệu",
@@ -85,31 +82,25 @@ window.PF_I18N = (function () {
     "p.repo": 'Mã nguồn <span aria-hidden="true">→</span>',
     "p1.name": "PropMatch Engine — Lakehouse hợp nhất & chấm điểm BĐS",
     "p1.problem":
-      "Tin đăng bất động sản Việt Nam (Chợ Tốt, Mogi) bị trùng lặp thực thể, lệch chuẩn giá/tọa độ và bất thường giá — cần Lakehouse chuẩn ACID ($0) với cam kết 0% gộp nhầm và không mất dữ liệu âm thầm.",
+      "Hợp nhất tin đăng bất động sản rời rạc (Chợ Tốt & Mogi) thành Lakehouse chuẩn ACID ($0) với cam kết 0% gộp nhầm và không mất dữ liệu.",
     "p1.impl":
-      "Thu thập đa luồng qua <strong>Redpanda</strong> → MinIO Raw bất biến (Versioning + Host Cold Backup) → Polars &amp; Pydantic → <strong>Apache Iceberg</strong> Silver &amp; Gold (3-pass blocking + NetworkX Graph Refinement) → <code>dbt-duckdb</code> Spatial Marts &amp; Z-score/IQR Risk Scoring điều phối bằng <strong>Dagster</strong> + GitHub Actions CI.",
+      "Hệ thống 6 container hoàn chỉnh (<strong>Redpanda → MinIO → Polars/Iceberg → dbt-duckdb → Dagster</strong>) tích hợp Entity Resolution, chấm điểm bất thường giá và GitHub Actions CI.",
     "p1.result":
-      "66/66 pytest &amp; 20/20 dbt build PASS; Entity Resolution đạt Precision 100% (F1 = 0.7647, 0 hard violations); truy vấn DuckDB Spatial 101.87 ms; Smoke Test E2E trọn vòng 7.58s ($0 hạ tầng)",
-    "p1.evlabel": "propmatch · 66 pytest · 20 dbt",
-    "p1.evl2": "66/66 pytest · 20/20 dbt PASS · Smoke E2E 7.58s · P=100% (0 hard violations)",
+      "<strong>66/66 pytest</strong> &amp; <strong>20/20 dbt</strong> pass · <strong>100% Precision</strong> khử trùng (giảm 31.04%, 0 gộp nhầm) · truy vấn không gian <strong>101.87 ms</strong> · Smoke E2E <strong>7.58s</strong> (<strong>$0 hạ tầng</strong>)",
     "p4.name": "GHN Logistics Serverless Lakehouse (Apache Iceberg)",
     "p4.problem":
-      "Webhook vận đơn GHN thời gian thực đến sai thứ tự và trùng lặp vượt cửa sổ dedup 5 phút của SQS — cần Lakehouse Medallion chuẩn ACID đảm bảo không đếm trùng và không rò rỉ PII sang bảng KPI.",
+      "Xử lý webhook vận đơn GHN đến sai thứ tự và trùng lặp thành Lakehouse serverless không chứa PII, không cần cụm Spark/Glue chạy thường trực.",
     "p4.impl":
-      "Phụ trách toàn bộ <strong>Module 03 — Apache Iceberg Lakehouse</strong> (nhóm 5 thành viên AWS Workshop): Bronze → Staging → Silver (<code>order_events</code>, <code>orders</code> + Star Schema dimensions) → 3 bảng Gold SLA (<code>delivery_kpis</code>, <code>shop_daily_kpis</code>, <code>route_kpis</code>) trên Trino 435 / Athena v3, tự động hóa qua AWS CDK Step Functions &amp; 60-day backfill.",
+      "Phụ trách <strong>Module 03 (Apache Iceberg)</strong> trong nhóm 5 người trên AWS: SQL MERGE idempotent qua Bronze → Silver → 3 bảng Gold SLA trên <strong>Athena v3 / Trino</strong>, tự động hóa bằng <strong>AWS CDK &amp; Step Functions</strong>.",
     "p4.result":
-      "MERGE idempotent 100% khi bắn lặp webhook (giữ đúng rows=1), 3 bảng Gold SLA không chứa PII với 60-day backfill và 20 unit/CDK tests pass",
-    "p4.evlabel": "aws-workshop · module 03 · 20 tests",
-    "p4.evl2": "20 passed · kiểm định Silver/Gold MERGE INTO + OPTIMIZE BIN_PACK + 60-day backfill",
+      "<strong>10.000+ đơn hàng</strong> &amp; <strong>60-day backfill</strong> · <strong>triệt tiêu 100% lỗi đếm trùng</strong> · <strong>$0 chi phí idle</strong> · <strong>20/20 tests pass</strong>",
     "p3.name": "Active Learning phân tầng theo Metadata (BDD100K)",
     "p3.problem":
-      "Chọn mẫu theo độ bất định truyền thống trong phát hiện vật thể xe tự hành bị sụp đổ độ đa dạng (Batch Diversity Collapse), làm suy giảm mAP ở các lát cắt hiếm (thời tiết xấu, ban đêm).",
+      "Khắc phục sụp đổ độ đa dạng khi chọn mẫu huấn luyện xe tự hành, bảo vệ độ chính xác trên các tình huống hiếm (thời tiết xấu, ban đêm).",
     "p3.impl":
-      "Lọc khó Hybrid Top-K, phân bổ quota căn bậc hai (w_k ∝ √N_k) và cân bằng biên 3 chiều IPF / Sinkhorn có giới hạn sức chứa (L1 ≤ 4 trên weather, scene, timeofday) huấn luyện YOLOv8n trên Kaggle GPU T4.",
+      "Kết hợp lọc bất định Hybrid Top-K, quota căn bậc hai và phân tầng 3 chiều <strong>IPF / Sinkhorn</strong> theo thời tiết, bối cảnh, thời gian trong ngày với <strong>YOLOv8n</strong> (3 seeds).",
     "p3.result":
-      "+2.08% mAP<sub>50</sub> trên miền adverse_weather ở cả 3 seeds; Shannon entropy đạt 5.20 so với 3.84 bits (p = 0.00076, Cohen's d = 20.93)",
-    "p3.evlabel": "bdd100k · 3 seeds · 35/35 tests",
-    "p3.evl2": "35/35 tests pass · adverse_weather mAP50: 0.3430 vs 0.3223 (+2.08%) · L1 ≤ 4",
+      "<strong>+2.08% mAP<sub>50</sub></strong> miền adverse_weather (cả 3 seeds) · entropy <strong>5.20 vs 3.84 bits</strong> (p = 0.00076) · <strong>L1 ≤ 4</strong> · <strong>35/35 pytest</strong>",
     "projects.more.a": "Thêm dự án khác trên",
     "projects.more.b": "— gồm môn học và các project tooling.",
     "bento.pitch.k": "Tóm tắt 30s",
@@ -129,16 +120,16 @@ window.PF_I18N = (function () {
     "exp.badge": "Kinh nghiệm · Lộ trình",
     "exp.title": "Nơi công việc đã diễn ra",
     "tl1.date":
-      "10/2026 — 12/2026<span class=\"now-label\" aria-label=\"current\">thực tập</span>",
-    "tl1.title": "Thực tập sinh Điện toán đám mây & Dữ liệu",
-    "tl1.org": "AWS FCAJ",
+      "10/2026 — 12/2026<span class=\"now-label\" aria-label=\"current\">trainee</span>",
+    "tl1.title": "Học viên Cloud & Kỹ thuật Dữ liệu (Tự học)",
+    "tl1.org": "AWS First Cloud AI Journey (FCAJ)",
     "tl1.desc":
-      "Phụ trách xây dựng module Apache Iceberg Serverless Lakehouse (Trino / Amazon Athena v3 / AWS CDK Step Functions) trong dự án nhóm 5 thành viên trên hạ tầng AWS.",
-    "tl2.date": "10/2026 — 11/2026",
-    "tl2.title": "Thực tập sinh Phân tích Dữ liệu (DA Intern)",
+      "Thực hành các bài lab AWS (IAM, S3, Glue, Athena, Step Functions, CDK) và phụ trách xây dựng module Apache Iceberg Serverless Lakehouse trong dự án capstone nhóm 5 thành viên.",
+    "tl2.date": "09/2026 — 11/2026",
+    "tl2.title": "Thực tập sinh Phân tích Dữ liệu (Remote)",
     "tl2.org": "QT-Data Việt Nam (QT-Data VN)",
     "tl2.desc":
-      "Tham gia vận hành dữ liệu doanh nghiệp, tự động hóa quy trình trích xuất và phân tích dữ liệu phục vụ vận hành.",
+      "Xây dựng pipeline Python/Selenium tự động với khử trùng khóa ghép, 5 tiêu chí DAMA và tự khôi phục (3x retry). Tích hợp làm giàu dữ liệu qua Gemini API & Apps Script kèm cổng duyệt.",
     "tl3.date": "03/2026 — 08/2026",
     "tl3.title": "Nghiên cứu khoa học · Bài báo Tạp chí JTE",
     "tl3.org": "HCMUTE · Tạp chí Giáo dục Kỹ thuật",
@@ -159,7 +150,7 @@ window.PF_I18N = (function () {
     "tl5.title": "Kỹ sư Kỹ thuật Dữ liệu",
     "tl5.org": "ĐH Sư phạm Kỹ thuật TP.HCM (HCMUTE)",
     "tl5.desc":
-      "Chuyên ngành Kỹ thuật Dữ liệu: pipeline dữ liệu, hệ thống phân tán, phân tích dữ liệu và thị giác máy tính. Dự kiến tốt nghiệp: 2027.",
+      "Chuyên ngành Kỹ thuật Dữ liệu: pipeline dữ liệu, hệ thống phân tán, phân tích dữ liệu và thị giác máy tính. GPA: 3.24/4.00 · Dự kiến tốt nghiệp: 2027.",
 
     /* cert modal */
     "cert.btn.view": "Xem chứng chỉ ↗",
