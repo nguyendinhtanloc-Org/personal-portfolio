@@ -77,22 +77,21 @@ window.PF_I18N = (function () {
     "projects.title": "Dự án chọn lọc, theo lĩnh vực",
     "projects.note":
       "Lakehouse tách rời Compute & Storage, phân tích hỗ trợ quyết định và Active Learning phân tầng theo Metadata.",
-    "p.status.wip": "đang thực hiện",
     "p.status.done": "hoàn thành",
     "p.techlabel": "công nghệ",
     "p.flowlabel": "Kiến trúc luồng dữ liệu",
     "p.resultlabel": "Kết quả & kiểm định",
     "p.casestudy": "Chi tiết kiến trúc",
     "p.repo": 'Mã nguồn <span aria-hidden="true">→</span>',
-    "p1.name": "PropMatch Engine — Lakehouse hợp nhất & chấm điểm BĐS",
+    "p1.name": "PropMatch Engine — Production Local Lakehouse (v5.0)",
     "p1.problem":
-      "Tin đăng bất động sản đa nguồn bị trùng lặp thực thể, lệch chuẩn giá/tọa độ và bất thường giá — cần kiến trúc Lakehouse tách rời Compute & Storage với cam kết không mất dữ liệu âm thầm.",
+      "Tin đăng bất động sản Việt Nam (Chợ Tốt, Mogi) bị trùng lặp thực thể, lệch chuẩn giá/tọa độ và bất thường giá — cần Lakehouse chuẩn ACID ($0) với cam kết 0% gộp nhầm và không mất dữ liệu âm thầm.",
     "p1.impl":
-      "Lưu trữ Raw bất biến &amp; Dead-Letter trên MinIO; Polars &amp; Pydantic chuẩn hoá sang Silver GeoParquet; Entity Resolution đa tầng (NetworkX) &amp; chấm điểm rủi ro Z-score/IQR vào tầng Gold qua DuckDB Spatial và <code>dbt-duckdb</code>.",
+      "Thu thập đa luồng qua <strong>Redpanda</strong> → MinIO Raw bất biến (Versioning + Host Cold Backup) → Polars &amp; Pydantic → <strong>Apache Iceberg</strong> Silver &amp; Gold (3-pass blocking + NetworkX Graph Refinement) → <code>dbt-duckdb</code> Spatial Marts &amp; Z-score/IQR Risk Scoring điều phối bằng <strong>Dagster</strong> + GitHub Actions CI.",
     "p1.result":
-      "Không mất dữ liệu âm thầm (cách ly DLQ + Review Queue), 0% gộp nhầm thực thể ở tầng Gold và replay tái lập 100% từ tầng Raw",
-    "p1.evlabel": "lakehouse · nhánh develop",
-    "p1.evl2": "raw → silver GeoParquet → ER đa tầng & chấm điểm Z-score/IQR → gold",
+      "66/66 pytest &amp; 20/20 dbt build PASS; Entity Resolution đạt Precision 100% (F1 = 0.7647, 0 hard violations); truy vấn DuckDB Spatial 101.87 ms; Smoke Test E2E trọn vòng 7.58s ($0 hạ tầng)",
+    "p1.evlabel": "propmatch v5.0 · 66 pytest · 20 dbt",
+    "p1.evl2": "66/66 pytest · 20/20 dbt PASS · Smoke E2E 7.58s · P=100% (0 hard violations)",
     "p4.name": "GHN Logistics Serverless Lakehouse (Apache Iceberg)",
     "p4.problem":
       "Webhook vận đơn GHN thời gian thực đến sai thứ tự và trùng lặp vượt cửa sổ dedup 5 phút của SQS — cần Lakehouse Medallion chuẩn ACID đảm bảo không đếm trùng và không rò rỉ PII sang bảng KPI.",

@@ -1327,6 +1327,10 @@
   margin-bottom: 1.25rem;
 }
 
+.cs-figures-grid.is-single {
+  grid-template-columns: 1fr;
+}
+
 .cs-figure {
   margin: 0;
   background: var(--surface);
