@@ -109,11 +109,11 @@
 
     var SHELL_COMMANDS = {
       help: "Commands: >whoami · >stack · >projects · >paper · >contact",
-      whoami: "Nguyễn Đình Tấn Lộc · B.Eng. Data Engineering @ HCMUTE (2027) · Intern @ AWS FCAJ & QT-Data VN",
-      stack: "DE: Python, SQL, Bash, Spark, Kafka, Airflow, dbt, Polars, DuckDB | CV: PyTorch, YOLOv8, OpenCV",
-      projects: "1) PropMatch Engine (MinIO+Polars+DuckDB Lakehouse) | 2) BDD100K Stratified Active Learning (+2.08% mAP50)",
+      whoami: "Nguyen Dinh Tan Loc · B.Eng. Data Engineering @ HCMUTE (2027) · Intern @ AWS FCAJ & QT-Data VN · Mentor @ HCMUTE RTIC",
+      stack: "DE: Python, SQL, Apache Iceberg, Athena v3, Trino, AWS CDK, Redpanda, Dagster, Polars, DuckDB, dbt | CV: PyTorch, YOLOv8, OpenCV",
+      projects: "1) PropMatch Engine (66/66 pytest, 20/20 dbt) | 2) GHN Iceberg Lakehouse (20/20 tests) | 3) BDD100K Active Learning (+2.08% mAP50, 35/35 tests)",
       paper: "JTE Journal (2026): Vietnamese Folk-Tale Comics Generation · DOI: 10.54644/jte.2026.2148",
-      contact: "Email: ndtl05062005@gmail.com | Tel: +84 966 150 875 | GitHub: @nguyendinhtanloc"
+      contact: "Email: ndtl05062005@gmail.com | Tel: +84 966 150 875 | Web: https://nguyendinhtanloc.vercel.app"
     };
 
     function filterItems(query) {

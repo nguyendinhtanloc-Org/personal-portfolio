@@ -290,7 +290,7 @@
     },
     adr1: {
       cat: "ADR-01 · PropMatch Engine Lakehouse",
-      repo: "https://github.com/nguyendinhtanloc-Org/propmatch-engine/tree/develop",
+      repo: "https://github.com/nguyendinhtanloc-Org/propmatch-engine",
       en: {
         title: "Why MinIO + Polars + DuckDB Spatial ($0) instead of a Spark Cluster",
         summary:
@@ -332,7 +332,7 @@
     },
     adr2: {
       cat: "ADR-02 · Computer Vision Active Learning",
-      repo: "https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning/tree/develop",
+      repo: "https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning",
       en: {
         title: "Preventing Batch Diversity Collapse with 3D IPF / Sinkhorn",
         summary:
@@ -695,14 +695,14 @@
         "• Định hướng: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) (TP.HCM / Đồng Nai)\n" +
         "• Kinh nghiệm: Thực tập sinh Cloud & Data @ AWS FCAJ (10–12/2026) | Thực tập sinh Phân tích Dữ liệu @ QT-Data VN (10–11/2026)\n" +
         "• Công bố khoa học: Đồng tác giả bài báo Tạp chí JTE (DOI: 10.54644/jte.2026.2148)\n" +
-        "• Dự án hoàn thành: GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20 tests) & BDD100K Stratified Active Learning (+2.08% mAP50, 35/35 tests)\n" +
-        "• Liên hệ: ndtl05062005@gmail.com | +84 966 150 875 | https://github.com/nguyendinhtanloc"
+        "• Dự án hoàn thành: PropMatch Engine (Redpanda + Iceberg + Dagster + dbt, 66/66 pytest) | GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20/20 tests) | BDD100K Active Learning (+2.08% mAP50, 35/35 tests)\n" +
+        "• Liên hệ: ndtl05062005@gmail.com | +84 966 150 875 | https://nguyendinhtanloc.vercel.app"
       : "Nguyen Dinh Tan Loc — B.Eng. in Data Engineering at HCMUTE (Expected Graduation: 2027)\n" +
         "• Focus: Data Engineering (DE) · Data Analytics (DA) · Computer Vision (CV) Internships (HCM / Dong Nai)\n" +
         "• Experience: Cloud & Data Intern @ AWS FCAJ (10–12/2026) | Data Analyst Intern @ QT-Data VN (10–11/2026)\n" +
         "• Publication: Co-author in Journal of Technical Education Science (DOI: 10.54644/jte.2026.2148)\n" +
-        "• Shipped Projects: GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20 tests) & BDD100K Stratified Active Learning (+2.08% mAP50, 35/35 tests)\n" +
-        "• Contact: ndtl05062005@gmail.com | +84 966 150 875 | https://github.com/nguyendinhtanloc";
+        "• Shipped Projects: PropMatch Engine (Redpanda + Iceberg + Dagster + dbt, 66/66 pytest) | GHN Serverless Iceberg Lakehouse (Athena v3 + Trino + AWS CDK, 20/20 tests) | BDD100K Active Learning (+2.08% mAP50, 35/35 tests)\n" +
+        "• Contact: ndtl05062005@gmail.com | +84 966 150 875 | https://nguyendinhtanloc.vercel.app";
 
     function notify() {
       if (window.PF_TOAST && typeof window.PF_TOAST.show === "function") {
