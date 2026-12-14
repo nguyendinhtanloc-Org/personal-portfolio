@@ -136,7 +136,7 @@ window.PF_I18N = (function () {
     "tl1.desc":
       "Phụ trách xây dựng module Apache Iceberg Serverless Lakehouse (Trino / Amazon Athena v3 / AWS CDK Step Functions) trong dự án nhóm 5 thành viên trên hạ tầng AWS.",
     "tl2.date": "10/2026 — 11/2026",
-    "tl2.title": "Thực tập sinh Dữ liệu",
+    "tl2.title": "Thực tập sinh Phân tích Dữ liệu (DA Intern)",
     "tl2.org": "QT-Data Việt Nam (QT-Data VN)",
     "tl2.desc":
       "Tham gia vận hành dữ liệu doanh nghiệp, tự động hóa quy trình trích xuất và phân tích dữ liệu phục vụ vận hành.",
@@ -145,6 +145,12 @@ window.PF_I18N = (function () {
     "tl3.org": "HCMUTE · Tạp chí Giáo dục Kỹ thuật",
     "tl3.desc":
       "Đồng tác giả nghiên cứu 'Application of Comics Generation Techniques in the Visualization of Vietnamese Folk Tales', xuất bản chính thức trên Tạp chí Giáo dục Kỹ thuật JTE (DOI: 10.54644/jte.2026.2148).",
+    "tl6.date":
+      "2025 — Hiện tại<span class=\"now-label\" aria-label=\"current\">mentor</span>",
+    "tl6.title": "Cố vấn / Mentor CLB (Data, NCKH & Truyền thông)",
+    "tl6.org": "CLB Nghiên cứu Công nghệ và Đổi mới (HCMUTE RTIC)",
+    "tl6.desc":
+      "Hướng dẫn thành viên CLB về nền tảng kiến thức dữ liệu (Data), phương pháp nghiên cứu khoa học (NCKH) và mảng truyền thông của CLB.",
     "tl4.date": "2024",
     "tl4.title": "Chứng chỉ Big Data",
     "tl4.org": "Samsung Innovation Campus (SIC)",
