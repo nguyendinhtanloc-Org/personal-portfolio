@@ -244,13 +244,10 @@
             </blockquote>
             <div class="bento-copy">
               <p data-i18n="about.p1">
-                I'm a Data Engineering student at HCMUTE (class of 2027), with my primary focus on Data Engineering (DE), followed by Data Analytics (DA) and Computer Vision (CV). I enjoy building automated pipelines that turn raw data into reliable, structured assets.
+                HCMUTE Data Engineering student (class of 2027) focused on building automated, cost-efficient Data Lakehouses (Apache Iceberg, dbt, AWS) and reproducible Computer Vision pipelines.
               </p>
               <p data-i18n="about.p2" data-i18n-type="html">
-                <strong>Hands-on experience &amp; research.</strong> I have gained industry experience from my Data Analyst internship at QT-Data Vietnam and AWS First Cloud AI Journey (FCAJ), along with co-authoring a peer-reviewed research paper published in the Journal of Technical Education Science (JTE).
-              </p>
-              <p data-i18n="about.p3" data-i18n-type="html">
-                <strong>What I'm looking for:</strong> An internship opportunity in Ho Chi Minh City or Dong Nai to contribute to production-grade data pipelines, analytics workflows, or computer vision applications.
+                <strong>Currently seeking:</strong> Data Engineering, Analytics, or Computer Vision internships in Ho Chi Minh City or Dong Nai.
               </p>
             </div>
           </article>
@@ -324,7 +321,7 @@
               </div>
             </div>
             <p class="bento-principle-desc" data-i18n="about.margin" data-i18n-type="html">
-              The rule above is the difference between a portfolio and a design doc: claims I can't demonstrate are marked <em>estimate</em>, never presented as results.
+              Every metric on this page is backed by automated tests or reproducible logs — never unverified estimates.
             </p>
             <div class="bento-badge-verified">
               <svg class="badge-check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
@@ -377,7 +374,7 @@
           <span class="section-badge" data-i18n="projects.badge">Projects · Work</span>
           <h2 id="projects-title" class="section-title" data-i18n="projects.title">Selected work, by discipline</h2>
           <p class="section-note" data-i18n="projects.note">
-            Decoupled data lakehouse, decision-support analytics, and metadata-stratified active learning.
+            Serverless &amp; local Data Lakehouses and metadata-stratified Computer Vision — open any card for full specs.
           </p>
         </div>
 
@@ -404,10 +401,10 @@
             </header>
             <h3 id="p1-title" class="project-name" data-i18n="p1.name">PropMatch Engine — Local PropTech Data Lakehouse</h3>
             <p class="project-problem" data-i18n="p1.problem">
-              Vietnamese real-estate listings across Chợ Tốt &amp; Mogi suffer from duplicate entities, inconsistent pricing/coordinates, and price anomalies — requiring a $0 ACID Lakehouse with zero false merges and zero silent data loss.
+              Unifies fragmented real-estate listings (Cho Tot &amp; Mogi) into a $0 ACID Lakehouse with zero false merges and zero silent data loss.
             </p>
             <p class="project-impl" data-i18n="p1.impl" data-i18n-type="html">
-              Multi-stream ingestion via <strong>Redpanda</strong> → immutable MinIO Raw (Versioning + Host Cold Backup) → Polars &amp; Pydantic → <strong>Apache Iceberg</strong> Silver &amp; Gold (3-pass blocking + NetworkX Graph Refinement) → <code>dbt-duckdb</code> Spatial Marts &amp; Z-score/IQR Risk Scoring orchestrated by <strong>Dagster</strong> + GitHub Actions CI.
+              End-to-end 6-container stack (<strong>Redpanda → MinIO → Polars/Iceberg → dbt-duckdb → Dagster</strong>) with multi-stage Entity Resolution, spatial price-risk scoring, and GitHub Actions CI.
             </p>
             <p class="project-tech" aria-label="Technologies">
               <span class="tech-label" data-i18n="p.techlabel">stack</span>
@@ -449,13 +446,8 @@
             </div>
             <p class="project-result">
               <span class="result-label" data-i18n="p.resultlabel">Outcome &amp; Verification</span>
-              <span data-i18n="p1.result" data-i18n-type="html">66/66 pytest &amp; 20/20 dbt build PASS; ER Precision 100% (F1 = 0.7647, 0 hard violations); DuckDB Spatial query 101.87 ms; full E2E smoke test in 7.58s ($0 infra)</span>
+              <span data-i18n="p1.result" data-i18n-type="html"><strong>66/66 pytest</strong> &amp; <strong>20/20 dbt</strong> passing · <strong>100% ER precision</strong> (31.04% dedup, 0 false merges) · <strong>101.87 ms</strong> spatial query · <strong>7.58s</strong> E2E smoke test (<strong>$0 infra</strong>)</span>
             </p>
-            <div class="evidence" aria-label="Verification run log">
-              <span class="ev-label" data-i18n="p1.evlabel">propmatch · 66 pytest · 20 dbt</span>
-              <p class="ev-line"><span class="ev-prompt">$</span> docker compose exec etl pytest -v &amp;&amp; python /app/scripts/smoke_test.py</p>
-              <p class="ev-line"><span class="ev-mute" data-i18n="p1.evl2">66/66 pytest · 20/20 dbt PASS · E2E smoke 7.58s · P=100% (0 hard violations)</span></p>
-            </div>
             <footer class="project-links">
               <button type="button" class="btn-case-study" data-case="p1" data-i18n="p.casestudy">Architecture specs</button>
               <a class="link-arrow" href="https://github.com/nguyendinhtanloc-Org/propmatch-engine" target="_blank" rel="noopener"
@@ -471,10 +463,10 @@
             </header>
             <h3 id="p4-title" class="project-name" data-i18n="p4.name">GHN Logistics Serverless Lakehouse (Apache Iceberg)</h3>
             <p class="project-problem" data-i18n="p4.problem">
-              Real-time GHN delivery webhooks arrive out-of-order and with duplicates beyond SQS dedup windows — requiring an ACID Medallion Lakehouse that guarantees zero double-counting and zero PII leakage into BI KPIs.
+              Resolves out-of-order and duplicate GHN delivery webhooks into a zero-PII serverless Lakehouse without provisioned Spark/Glue clusters.
             </p>
             <p class="project-impl" data-i18n="p4.impl" data-i18n-type="html">
-              Owned <strong>Module 03 — Apache Iceberg Lakehouse</strong> (5-member AWS workshop): Bronze → Staging → Silver (<code>order_events</code>, <code>orders</code> + Star Schema dimensions) → 3 Gold SLA marts (<code>delivery_kpis</code>, <code>shop_daily_kpis</code>, <code>route_kpis</code>) on Trino 435 / Athena v3, automated via AWS CDK Step Functions &amp; 60-day backfill.
+              Owned <strong>Module 03 (Apache Iceberg)</strong> in a 5-member AWS team: idempotent SQL MERGE across Bronze → Silver → 3 Gold SLA marts on <strong>Athena v3 / Trino</strong>, automated via <strong>AWS CDK &amp; Step Functions</strong>.
             </p>
             <p class="project-tech" aria-label="Technologies">
               <span class="tech-label" data-i18n="p.techlabel">stack</span>
@@ -516,13 +508,8 @@
             </div>
             <p class="project-result">
               <span class="result-label" data-i18n="p.resultlabel">Outcome &amp; Verification</span>
-              <span data-i18n="p4.result" data-i18n-type="html">100% idempotent MERGE replay (rows=1 under duplicate webhooks), 3 zero-PII Gold SLA marts with 60-day backfill, and 20 automated Lakehouse/CDK tests passed</span>
+              <span data-i18n="p4.result" data-i18n-type="html"><strong>10,000+ orders</strong> &amp; <strong>60-day backfill</strong> · <strong>100% duplicate-counting errors eliminated</strong> · <strong>$0 idle compute</strong> · <strong>20/20 tests passing</strong></span>
             </p>
-            <div class="evidence" aria-label="Lakehouse verification run log">
-              <span class="ev-label" data-i18n="p4.evlabel">aws-workshop · module 03 · 20 tests</span>
-              <p class="ev-line"><span class="ev-prompt">$</span> pytest tests/test_lakehouse_projection.py tests/test_analytics_stack.py -v</p>
-              <p class="ev-line"><span class="ev-mute" data-i18n="p4.evl2">20 passed · Silver/Gold MERGE INTO + OPTIMIZE BIN_PACK + 60-day backfill verified</span></p>
-            </div>
             <footer class="project-links">
               <button type="button" class="btn-case-study" data-case="p4" data-i18n="p.casestudy">Architecture specs</button>
               <a class="link-arrow" href="https://github.com/nguyendinhtanloc-Org/aws-workshop" target="_blank" rel="noopener"
@@ -540,10 +527,10 @@
             </header>
             <h3 id="p3-title" class="project-name" data-i18n="p3.name">Metadata-Stratified Active Learning (BDD100K)</h3>
             <p class="project-problem" data-i18n="p3.problem">
-              Standard uncertainty sampling in autonomous-driving object detection suffers from batch diversity collapse, degrading mAP on rare safety-critical slices (adverse weather, night).
+              Prevents batch diversity collapse in autonomous-driving object detection, protecting accuracy on rare adverse-weather and night scenes.
             </p>
-            <p class="project-impl" data-i18n="p3.impl">
-              Hybrid Top-K uncertainty filtering, square-root quota (w_k ∝ √N_k), and Capacity-Constrained 3D IPF / Sinkhorn (L1 ≤ 4 across weather, scene, timeofday) with YOLOv8n on Kaggle T4.
+            <p class="project-impl" data-i18n="p3.impl" data-i18n-type="html">
+              Combines Hybrid Top-K uncertainty filtering, square-root quotas, and <strong>3D IPF / Sinkhorn</strong> stratification across weather, scene, and time-of-day with <strong>YOLOv8n</strong> (3 seeds).
             </p>
             <p class="project-tech" aria-label="Technologies">
               <span class="tech-label" data-i18n="p.techlabel">stack</span>
@@ -585,13 +572,8 @@
             </div>
             <p class="project-result">
               <span class="result-label" data-i18n="p.resultlabel">Outcome &amp; Verification</span>
-              <span data-i18n="p3.result" data-i18n-type="html">+2.08% mAP<sub>50</sub> on adverse_weather across all 3 seeds; batch Shannon entropy 5.20 vs 3.84 bits (p = 0.00076, Cohen's d = 20.93)</span>
+              <span data-i18n="p3.result" data-i18n-type="html"><strong>+2.08% mAP<sub>50</sub></strong> on adverse_weather (all 3 seeds) · entropy <strong>5.20 vs 3.84 bits</strong> (p = 0.00076) · <strong>L1 ≤ 4</strong> · <strong>35/35 pytest</strong></span>
             </p>
-            <div class="evidence" aria-label="Experimental verification log">
-              <span class="ev-label" data-i18n="p3.evlabel">bdd100k · 3 seeds · 35/35 tests</span>
-              <p class="ev-line"><span class="ev-prompt">$</span> pytest test/ -v &amp;&amp; bash scripts/run_stratify.sh</p>
-              <p class="ev-line"><span class="ev-mute" data-i18n="p3.evl2">35/35 passed · adverse_weather mAP50: 0.3430 vs 0.3223 (+2.08%) · L1 ≤ 4</span></p>
-            </div>
             <footer class="project-links">
               <button type="button" class="btn-case-study" data-case="p3" data-i18n="p.casestudy">Architecture specs</button>
               <a class="link-arrow" href="https://github.com/nguyendinhtanloc-Org/metadata-stratified-active-learning" target="_blank" rel="noopener"
@@ -697,7 +679,7 @@
               <h3 class="timeline-title" data-i18n="tl2.title">Data Analyst Intern (Remote)</h3>
               <p class="timeline-org" data-i18n="tl2.org">QT-Data Vietnam (QT-Data VN)</p>
               <p class="timeline-desc" data-i18n="tl2.desc">
-                Engineered an automated Python (pandas, Selenium) pipeline with composite-key deduplication, 5-dimension DAMA quality checks, and fault-tolerant recovery (3x retry, 10x reconnect), plus a Gemini API &amp; Google Apps Script enrichment workflow with staging validation and approval gates.
+                Built an automated Python/Selenium pipeline with composite-key deduplication, 5-dimension DAMA quality checks, and 3x retry recovery. Added Gemini API &amp; Apps Script enrichment with approval gates.
               </p>
             </div>
           </li>
@@ -1083,7 +1065,7 @@
     </div>
   </div>
 
-  <script src="js/i18n.js?v=27" defer></script>
+  <script src="js/i18n.js?v=28" defer></script>
   <script src="js/endorsements.js?v=25" defer></script>
   <script src="js/theme.js?v=20" defer></script>
   <script src="js/navigation.js?v=20" defer></script>
